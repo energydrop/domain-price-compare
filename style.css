@@ -146,6 +146,13 @@ article .btn{margin-top:20px}
 .site-foot .legal{grid-column:1/-1;border-top:1px solid #33413a;padding-top:18px;font-size:14px;color:#9aa69f}
 .site-foot .legal p{max-width:none}
 
+@media (max-width:1040px){
+  table{min-width:600px}
+  th,td{padding:12px 8px}
+  td.num,td.who b{font-size:17px}
+  a.go{padding:8px 10px;font-size:15px}
+  td.rank{width:24px}
+}
 @media (max-width:760px){
   body{font-size:17px}
   .controls{gap:16px}
