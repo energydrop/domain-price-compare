@@ -35,25 +35,52 @@ function setAvail(name, state, since) {
   showAvail();
   draw();
 }
+// Public DNS check: a registered name is delegated in its extension's zone, so the
+// answer is "exists" (status 0) or "no such name" (status 3).
+async function dnsState(name, signal) {
+  const ask = async (url, headers) => {
+    const r = await fetch(url + '?name=' + encodeURIComponent(name) + '&type=NS', { signal, headers });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (j.Status === 3) return 'free';
+    if (j.Status === 0) return 'taken';
+    throw new Error('DNS status ' + j.Status);
+  };
+  try { return await ask('https://dns.google/resolve', {}); }
+  catch (e) {
+    if (signal.aborted) throw e;
+    return ask('https://cloudflare-dns.com/dns-query', { Accept: 'application/dns-json' });
+  }
+}
 async function lookup(name) {
   if (seen.has(name)) { const c = seen.get(name); setAvail(name, c.state, c.since); return; }
   if (ctrl) ctrl.abort();
   ctrl = new AbortController();
   const mine = ctrl;
   const kill = setTimeout(() => mine.abort(), 8000);
+  const tld = name.slice(name.indexOf('.') + 1);
   try {
-    const res = await fetch(rdapBase(name.slice(name.indexOf('.') + 1)) + 'domain/' + encodeURIComponent(name), { signal: mine.signal, headers: { Accept: 'application/rdap+json' } });
     let state, since;
-    if (res.status === 404) state = 'free';
-    else if (res.ok) {
-      state = 'taken';
-      try {
-        const j = await res.json();
-        const ev = (j.events || []).find(e => e.eventAction === 'registration');
-        const y = ev && new Date(ev.eventDate).getFullYear();
-        if (y > 1980) since = String(y);
-      } catch (e) {}
-    } else throw new Error('HTTP ' + res.status);
+    const base = rdapBase(tld);
+    try {
+      if (!base) throw new Error('no registry lookup');
+      const res = await fetch(base + 'domain/' + encodeURIComponent(name), { signal: mine.signal, headers: { Accept: 'application/rdap+json' } });
+      if (res.status === 404) state = 'free';
+      else if (res.ok) {
+        state = 'taken';
+        try {
+          const j = await res.json();
+          const ev = (j.events || []).find(e => e.eventAction === 'registration');
+          const y = ev && new Date(ev.eventDate).getFullYear();
+          if (y > 1980) since = String(y);
+        } catch (e) {}
+      } else throw new Error('HTTP ' + res.status);
+    } catch (e) {
+      if (mine.signal.aborted) throw e;
+      // No registry lookup for this extension (.co, .me), or it failed: ask public DNS
+      // whether the name exists in the extension's zone.
+      state = await dnsState(name, mine.signal);
+    }
     seen.set(name, { state, since });
     if (mine === ctrl) setAvail(name, state, since);
   } catch (e) {
@@ -67,7 +94,6 @@ function queueCheck() {
   if (!p.name) return setAvail('', 'idle');
   if (!valid(p.label) || (p.tld.includes('.') && !tldList().includes(p.tld))) return setAvail(p.name, 'invalid');
   if (!tldList().includes(p.tld)) return setAvail(p.name, 'other');
-  if (!rdapBase(p.tld)) return setAvail(p.name, 'error');
   if (seen.has(p.name)) return lookup(p.name);
   setAvail(p.name, 'checking');
   timer = setTimeout(() => lookup(p.name), 500);
