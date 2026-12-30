@@ -1,6 +1,6 @@
-# Domain Price Compare - website and price feed
+# DotPriceCheck - website and price feed
 
-Live site: https://energydrop.github.io/domain-price-compare/
+Live site: https://dotpricecheck.com/ (also at https://energydrop.github.io/domain-price-compare/ until the domain is connected)
 
 - `index.html`, `privacy.html`, `style.css`, `icon.svg` - the website
 - `prices.json` - the price feed the browser extension downloads
