@@ -128,7 +128,13 @@ function draw() {
     tr.appendChild(el('td', 'rank', String(i + 1)));
     const who = el('td', 'who');
     who.appendChild(el('b', '', x.name));
-    if (x.trustpilot) who.appendChild(el('span', 'sub', x.trustpilot.toFixed(1) + ' on Trustpilot' + (x.reviews ? ', ' + x.reviews + ' reviews' : '')));
+    if (x.trustpilot) {
+      const label = x.trustpilot.toFixed(1) + ' on Trustpilot' + (x.reviews ? ', ' + x.reviews + ' reviews' : '');
+      const sub = el('span', 'sub');
+      if (x.tp) { const l = el('a', '', label); l.href = x.tp; l.target = '_blank'; l.rel = 'noopener nofollow'; sub.appendChild(l); }
+      else sub.textContent = label;
+      who.appendChild(sub);
+    }
     tr.appendChild(who);
     const first = price(tr, x.first, key === 'first');
     if (x.code) {
@@ -181,7 +187,8 @@ async function start() {
     data = await res.json();
     const live = data.registrars.filter(r => r.live).length;
     $('fine').textContent = 'Standard .com prices in US dollars, last checked ' + when(data.updated) + '. ' + live + ' of ' +
-      data.registrars.length + ' registrars update automatically and the rest are checked by hand. Totals assume the first-year price for year one and the renewal price for each year after. Confirm the price at checkout.';
+      data.registrars.length + ' registrars update automatically and the rest are checked by hand. Totals assume the first-year price for year one and the renewal price for each year after. Confirm the price at checkout.' +
+      (data.ratingsChecked ? ' Trustpilot scores were read from each registrar\'s Trustpilot page on ' + when(data.ratingsChecked + 'T12:00:00Z') + '.' : '');
   } catch (e) {
     loadFailed = true;
     $('note').textContent = 'Prices could not be loaded. Reload the page to try again.';

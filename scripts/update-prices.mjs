@@ -1,7 +1,7 @@
 // Builds prices.json for the website and the browser extension.
 // Run by GitHub Actions on a schedule (.github/workflows/prices.yml).
 import { writeFileSync } from "node:fs";
-import { CHECKED, REGISTRARS } from "./data.mjs";
+import { CHECKED, RATINGS_CHECKED, REGISTRARS } from "./data.mjs";
 
 // Live sources. Each returns { first, renew } for a standard .com, or throws.
 // Add a registrar here once you have API access and have read its API terms.
@@ -39,5 +39,5 @@ for (const r of REGISTRARS) {
   }
   registrars.push(row);
 }
-writeFileSync("prices.json", JSON.stringify({ updated: now, tld: "com", registrars }, null, 2) + "\n");
+writeFileSync("prices.json", JSON.stringify({ updated: now, tld: "com", ratingsChecked: RATINGS_CHECKED, registrars }, null, 2) + "\n");
 console.log("wrote prices.json with", registrars.length, "registrars");

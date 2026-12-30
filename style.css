@@ -78,6 +78,8 @@ td.who b{font-weight:700;font-size:19px}
 td.num{font-variant-numeric:tabular-nums;font-size:19px;white-space:nowrap}
 td.on{font-weight:700}
 tr.best td.on .amt{background:var(--mark);padding:2px 6px;margin-right:-6px;border-radius:2px}
+.sub a{color:inherit}
+.sub a:hover{color:var(--green)}
 .sub{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-top:2px}
 .code{font:600 14px var(--text);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;background:var(--wash);color:var(--ink);cursor:pointer}
 .code:hover{border-color:var(--ink)}
