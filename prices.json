@@ -5,10 +5,10 @@
   "registrars": [
     {
       "name": "IONOS",
-      "first": 1,
-      "renew": 20,
+      "first": 10.0,
+      "renew": 20.0,
       "code": "",
-      "note": "new-customer offer",
+      "note": "",
       "url": "https://www.ionos.com/",
       "deep": false,
       "trustpilot": 4.6,
@@ -16,14 +16,18 @@
       "affiliate": "",
       "live": false,
       "checked": "2026-12-29",
-      "offer": true,
-      "tp": "https://www.trustpilot.com/review/www.ionos.com"
+      "tp": "https://www.trustpilot.com/review/www.ionos.com",
+      "promo": {
+        "price": 1.0,
+        "code": "",
+        "who": "new customers"
+      }
     },
     {
       "name": "Spaceship",
-      "first": 3.8,
-      "renew": 10.88,
-      "code": "COM67",
+      "first": 9.48,
+      "renew": 10.68,
+      "code": "",
       "note": "",
       "url": "https://www.spaceship.com/domain-search/?query=",
       "deep": true,
@@ -32,15 +36,19 @@
       "affiliate": "",
       "live": false,
       "checked": "2026-12-29",
-      "offer": true,
-      "tp": "https://www.trustpilot.com/review/spaceship.com"
+      "tp": "https://www.trustpilot.com/review/spaceship.com",
+      "promo": {
+        "price": 3.8,
+        "code": "COM67",
+        "who": ""
+      }
     },
     {
       "name": "Namecheap",
-      "first": 6.68,
-      "renew": 20.18,
-      "code": "NEWCOM648",
-      "note": "",
+      "first": 12.08,
+      "renew": 19.98,
+      "code": "",
+      "note": "sale price",
       "url": "https://www.namecheap.com/domains/registration/results/?domain=",
       "deep": true,
       "trustpilot": 4.2,
@@ -48,8 +56,17 @@
       "affiliate": "",
       "live": false,
       "checked": "2026-12-29",
-      "offer": true,
-      "tp": "https://www.trustpilot.com/review/www.namecheap.com"
+      "tp": "https://www.trustpilot.com/review/www.namecheap.com",
+      "promo": {
+        "price": 6.48,
+        "code": "NEWCOM648",
+        "who": "new customers"
+      },
+      "prepaid": {
+        "2": 28.06,
+        "3": 44.04,
+        "5": 76.0
+      }
     },
     {
       "name": "Hostinger",
@@ -64,14 +81,20 @@
       "affiliate": "",
       "live": false,
       "checked": "2026-12-29",
-      "tp": "https://www.trustpilot.com/review/www.hostinger.com"
+      "tp": "https://www.trustpilot.com/review/www.hostinger.com",
+      "prepaid": {
+        "2": 22.98,
+        "3": 39.99,
+        "5": 79.97,
+        "10": 179.92
+      }
     },
     {
       "name": "DreamHost",
       "first": 10.99,
       "renew": 21.99,
       "code": "",
-      "note": "",
+      "note": "sale price",
       "url": "https://www.dreamhost.com/",
       "deep": false,
       "trustpilot": 4.5,
@@ -116,7 +139,7 @@
       "first": 13.99,
       "renew": 21.99,
       "code": "",
-      "note": "",
+      "note": "sale price",
       "url": "https://www.name.com/domain/search/",
       "deep": true,
       "trustpilot": 4.2,
@@ -131,7 +154,7 @@
       "first": 19.99,
       "renew": 19.99,
       "code": "",
-      "note": "less with prepaid balance",
+      "note": "",
       "url": "https://www.namesilo.com/domain/search-domains?query=",
       "deep": true,
       "trustpilot": 4.7,
@@ -146,7 +169,7 @@
       "first": 22.99,
       "renew": 22.99,
       "code": "",
-      "note": "promos vary",
+      "note": "",
       "url": "https://www.godaddy.com/domainsearch/find?domainToCheck=",
       "deep": true,
       "trustpilot": 4.4,
@@ -154,7 +177,10 @@
       "affiliate": "",
       "live": false,
       "checked": "2026-12-29",
-      "tp": "https://www.trustpilot.com/review/www.godaddy.com"
+      "tp": "https://www.trustpilot.com/review/www.godaddy.com",
+      "prepaid": {
+        "3": 45.99
+      }
     }
   ]
 }

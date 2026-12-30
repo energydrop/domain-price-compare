@@ -21,11 +21,11 @@ function showAvail() {
   const n = avail.name;
   const text = {
     idle: '',
-    invalid: 'That is not a valid domain name. Use letters, numbers and hyphens only.',
+    invalid: '',
     other: '',
     checking: 'Checking whether ' + n + ' is taken\u2026',
     free: n + ' is not registered. It looks available.',
-    taken: n + ' is already registered' + (avail.since ? ' (since ' + avail.since + ')' : '') + '. Try a different name.',
+    taken: '',
     error: 'Could not check whether ' + n + ' is taken. The registrar will tell you when you search there.',
   }[avail.state];
   p.textContent = text;
@@ -91,13 +91,20 @@ function price(tr, amount, on) {
 }
 const picked = name => { const r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; };
 const years = () => Number(picked('years')) || 3;
-// The first year is charged at the first-year price and every later year at the renewal price.
-const total = (x, n) => x.first + (n - 1) * x.renew;
-const needsOffer = x => Boolean(x.code || x.offer);
+const promos = () => $('f-promo').checked;
 const flat = x => Math.abs(x.first - x.renew) < 0.005;
+// First-year price shown: the price anyone gets, or the promo price when promos are switched on.
+const firstOf = x => (promos() && x.promo) ? x.promo.price : x.first;
+// Cheapest way to hold the name for n years: pay yearly (first year, then renewals),
+// or the registrar's own up-front price for that many years when it has one.
+function cost(x, n) {
+  const yearly = firstOf(x) + (n - 1) * x.renew;
+  const pre = x.prepaid && x.prepaid[String(n)];
+  return (pre && pre < yearly - 0.005) ? { amount: pre, prepaid: true } : { amount: yearly, prepaid: false };
+}
+const total = (x, n) => cost(x, n).amount;
 
 function matches(x) {
-  if ($('f-plain').checked && needsOffer(x)) return false;
   if ($('f-flat').checked && !flat(x)) return false;
   if ($('f-rated').checked && !(x.trustpilot >= 4.5)) return false;
   return true;
@@ -108,7 +115,21 @@ function draw() {
   else if (d && !d.endsWith('.com')) note = 'These are .com prices. Other extensions cost different amounts.';
   if (!loadFailed) $('note').textContent = note;
   const n = years(), key = picked('sort') || 'total';
-  const val = x => key === 'first' ? x.first : key === 'renew' ? x.renew : total(x, n);
+  const val = x => key === 'first' ? firstOf(x) : key === 'renew' ? x.renew : total(x, n);
+  // Prices are shown only when there is something to buy: no name typed yet, a name that
+  // is free, or a name we could not check. A taken or invalid name hides the table.
+  const mine = avail.name === d;
+  const hide = Boolean(d) && mine && (avail.state === 'taken' || avail.state === 'invalid' || avail.state === 'checking');
+  $('results').hidden = hide;
+  $('blocked').hidden = !(mine && d && (avail.state === 'taken' || avail.state === 'invalid'));
+  if (!$('blocked').hidden) {
+    $('blocked-title').textContent = avail.state === 'taken'
+      ? d + ' is already registered' + (avail.since ? ' (since ' + avail.since + ').' : '.')
+      : 'That is not a valid domain name.';
+    $('blocked-text').textContent = avail.state === 'taken'
+      ? 'Someone else owns this name, so there is no price to compare. Type a different name to see what each registrar charges.'
+      : 'Use letters, numbers and hyphens only, with no spaces.';
+  }
   $('th-total').textContent = n === 1 ? '1-year total' : n + '-year total';
   ['first', 'renew', 'total'].forEach(k => $('th-' + k).classList.toggle('on', k === key));
   const rows = data.registrars.filter(matches).sort((a, b) => val(a) - val(b));
@@ -136,25 +157,31 @@ function draw() {
       who.appendChild(sub);
     }
     tr.appendChild(who);
-    const first = price(tr, x.first, key === 'first');
-    if (x.code) {
-      const w = el('span', 'sub', 'with code ');
-      const b = el('button', 'code', x.code);
-      b.type = 'button'; b.title = 'Copy promo code';
-      b.addEventListener('click', () => {
-        navigator.clipboard.writeText(x.code).then(() => {
-          b.textContent = 'Copied'; setTimeout(() => { b.textContent = x.code; }, 1200);
-        }).catch(() => {});
-      });
-      w.appendChild(b); first.appendChild(w);
+    const usePromo = promos() && x.promo;
+    const first = price(tr, firstOf(x), key === 'first');
+    if (x.promo) {
+      const w = el('span', 'sub', usePromo ? '' : usd(x.promo.price) + ' ');
+      if (x.promo.code) {
+        w.appendChild(document.createTextNode('with code '));
+        const b = el('button', 'code', x.promo.code);
+        b.type = 'button'; b.title = 'Copy promo code';
+        b.addEventListener('click', () => {
+          navigator.clipboard.writeText(x.promo.code).then(() => {
+            b.textContent = 'Copied'; setTimeout(() => { b.textContent = x.promo.code; }, 1200);
+          }).catch(() => {});
+        });
+        w.appendChild(b);
+        if (x.promo.who) w.appendChild(document.createTextNode(', ' + x.promo.who));
+      } else w.appendChild(document.createTextNode('for ' + (x.promo.who || 'some customers')));
+      first.appendChild(w);
     } else if (x.note) first.appendChild(el('span', 'sub', x.note));
     price(tr, x.renew, key === 'renew');
-    price(tr, total(x, n), key === 'total');
-    const blocked = avail.name === d && (avail.state === 'taken' || avail.state === 'invalid');
-    const a = el(blocked ? 'span' : 'a');
+    const c = cost(x, n);
+    const tot = price(tr, c.amount, key === 'total');
+    if (c.prepaid) tot.appendChild(el('span', 'sub', 'paying ' + n + ' years up front'));
+    const a = el('a');
     a.target = '_blank'; a.rel = 'noopener sponsored';
-    if (blocked) { a.className = 'go off'; a.textContent = avail.state === 'taken' ? 'Name is taken' : 'Not valid'; }
-    else if (x.affiliate) { a.className = 'go'; a.href = x.affiliate.replace('{domain}', encodeURIComponent(d)); a.textContent = 'Check at ' + x.name; }
+    if (x.affiliate) { a.className = 'go'; a.href = x.affiliate.replace('{domain}', encodeURIComponent(d)); a.textContent = 'Check at ' + x.name; }
     else if (x.deep && d) { a.className = 'go'; a.href = x.url + encodeURIComponent(d); a.textContent = 'Check at ' + x.name; }
     else { a.className = 'go' + (x.deep ? '' : ' home'); a.href = x.url; a.textContent = 'Visit ' + x.name; }
     const act = el('td', 'act'); act.appendChild(a); tr.appendChild(act);
@@ -166,13 +193,13 @@ function verdict(rows, n) {
   const v = $('verdict');
   v.textContent = '';
   if (rows.length < 2 || n === 1) return;
-  const a = [...rows].sort((x, y) => x.first - y.first)[0];
+  const a = [...rows].sort((x, y) => firstOf(x) - firstOf(y))[0];
   const b = [...rows].sort((x, y) => total(x, n) - total(y, n))[0];
   const span = n + ' years';
   if (a.name === b.name) {
-    v.textContent = a.name + ' is the cheapest of these for the first year (' + usd(a.first) + ') and over ' + span + ' (' + usd(total(a, n)) + ').';
+    v.textContent = a.name + ' is the cheapest of these for the first year (' + usd(firstOf(a)) + ') and over ' + span + ' (' + usd(total(a, n)) + ').';
   } else {
-    v.textContent = a.name + ' has the lowest first-year price at ' + usd(a.first) + ', but over ' + span + ' it comes to ' +
+    v.textContent = a.name + ' has the lowest first-year price at ' + usd(firstOf(a)) + ', but over ' + span + ' it comes to ' +
       usd(total(a, n)) + '. ' + b.name + ' costs ' + usd(total(b, n)) + ' for the same ' + span + ', which is ' + usd(total(a, n) - total(b, n)) + ' less.';
   }
 }
@@ -187,7 +214,7 @@ async function start() {
     data = await res.json();
     const live = data.registrars.filter(r => r.live).length;
     $('fine').textContent = 'Standard .com prices in US dollars, last checked ' + when(data.updated) + '. ' + live + ' of ' +
-      data.registrars.length + ' registrars update automatically and the rest are checked by hand. Totals assume the first-year price for year one and the renewal price for each year after. Confirm the price at checkout.' +
+      data.registrars.length + ' registrars update automatically and the rest are checked by hand. Totals use the first-year price for year one and the renewal price after that, or the registrar\'s own multi-year price when that is lower. Promo prices are left out unless you switch them on. Confirm the price at checkout.' +
       (data.ratingsChecked ? ' Trustpilot scores were read from each registrar\'s Trustpilot page on ' + when(data.ratingsChecked + 'T12:00:00Z') + '.' : '');
   } catch (e) {
     loadFailed = true;

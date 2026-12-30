@@ -17,7 +17,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is DotPriceCheck free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The website and the browser extension are free, with no account needed."}}, {"@type": "Question", "name": "Does it check whether a domain is available?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for .com names. As you type, the page looks the name up in the public .com registry and tells you if it is already registered. A name shown as available can still be premium-priced or reserved, so the registrar's checkout has the final word."}}, {"@type": "Question", "name": "How current are the prices?", "acceptedAnswer": {"@type": "Answer", "text": "The price list is rebuilt several times a day. Some prices are read automatically from a registrar's public feed. The others are checked by hand, and the note under the table shows the date. Always confirm at checkout."}}, {"@type": "Question", "name": "Why do you only list some registrars?", "acceptedAnswer": {"@type": "Answer", "text": "We list up to ten registrars, and only those rated 4.0 or higher on Trustpilot when we checked."}}, {"@type": "Question", "name": "Does a registrar pay to rank higher?", "acceptedAnswer": {"@type": "Answer", "text": "No. The table is sorted only by price. Some links are affiliate links, which may earn us a commission at no extra cost to you, but that never changes the order."}}, {"@type": "Question", "name": "Why does the 3-year total matter?", "acceptedAnswer": {"@type": "Answer", "text": "Because many registrars discount the first year and charge about double at renewal. The cheapest first year is often not the cheapest over time."}}]}</script>
 <link rel="canonical" href="https://dotpricecheck.com/">
 <link rel="icon" href="/icon.svg">
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 </head>
 <body>
 <div class="head-rule"><header class="site-head"><a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">DotPriceCheck</a><nav><a href="/#compare">Compare</a><a href="/guides/">Guides</a><a href="/about.html">About</a></nav></header></div>
@@ -52,11 +52,13 @@
       </fieldset>
     </div>
     <fieldset class="filters">
-      <legend>Only show</legend>
-      <label><input type="checkbox" id="f-plain"> No promo code or new-customer offer needed</label>
-      <label><input type="checkbox" id="f-flat"> Same price every year</label>
-      <label><input type="checkbox" id="f-rated"> Rated 4.5 or higher on Trustpilot</label>
+      <legend>Options</legend>
+      <label><input type="checkbox" id="f-promo"> Use promo codes and new-customer offers</label>
+      <label><input type="checkbox" id="f-flat"> Only registrars with the same price every year</label>
+      <label><input type="checkbox" id="f-rated"> Only rated 4.5 or higher on Trustpilot</label>
     </fieldset>
+    <div class="blocked" id="blocked" hidden><h3 id="blocked-title"></h3><p id="blocked-text"></p></div>
+    <div id="results">
     <p class="count"><span id="count" role="status"></span> <button type="button" id="reset" hidden>Clear filters</button></p>
     <p id="note" role="status"></p>
     <div class="wrap"><table>
@@ -65,6 +67,7 @@
     </table></div>
     <p class="fine" id="fine"></p>
     <p class="verdict" id="verdict"></p>
+    </div>
   </section>
 
   <ul class="facts">
@@ -129,6 +132,6 @@
   </div>
   <div class="legal"><p>DotPriceCheck is independent and is not owned by or affiliated with any registrar. Registrar names belong to their owners. Some links are affiliate links; the table is always sorted by price.</p></div>
 </div></footer>
-<script src="/tool.js?v=5"></script>
+<script src="/tool.js?v=6"></script>
 </body>
 </html>
