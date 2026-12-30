@@ -1,5 +1,5 @@
 // Version of the site this file belongs to. Raise it together with BUILD in scripts/data.mjs.
-const BUILD = 15;
+const BUILD = 16;
 // Price comparison table for the home page. Prices come from /prices.json,
 // which a scheduled job rebuilds every six hours.
 const $ = id => document.getElementById(id);
@@ -205,6 +205,7 @@ function draw() {
       (data.ratingsChecked ? ' Trustpilot scores were read on ' + when(data.ratingsChecked + 'T12:00:00Z') + '.' : '');
   }
   $('reset').hidden = !filtered;
+  if ($('aff')) $('aff').hidden = !all.some(r => r.affiliate);
   const tb = $('rows');
   tb.textContent = '';
   if (!rows.length && all.length) {

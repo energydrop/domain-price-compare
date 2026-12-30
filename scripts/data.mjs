@@ -6,7 +6,7 @@
 //   promo   - optional lower first-year price that needs a code or is for new customers
 //   prepaid - optional total when paying for that many years up front
 // Site version. Raise it, with BUILD in tool.js, whenever the pages change.
-export const BUILD = 15;
+export const BUILD = 16;
 export const CHECKED = '2026-12-29';
 export const RATINGS_CHECKED = '2026-12-29';
 export const REGISTRARS = [
@@ -150,7 +150,7 @@ export const REGISTRARS = [
     "deep": true,
     "trustpilot": 4.7,
     "reviews": "3.1K",
-    "affiliate": "",
+    "affiliate": "https://www.namesilo.com/domain/search-domains?query={domain}&rid=0b85b76cg",
     "tp": "https://www.trustpilot.com/review/www.namesilo.com"
   },
   {

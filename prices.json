@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-30T17:35:03.815Z",
-  "build": 15,
+  "build": 16,
   "tld": "com",
   "ratingsChecked": "2026-12-29",
   "registrars": [
@@ -160,7 +160,7 @@
       "deep": true,
       "trustpilot": 4.7,
       "reviews": "3.1K",
-      "affiliate": "",
+      "affiliate": "https://www.namesilo.com/domain/search-domains?query={domain}&rid=0b85b76cg",
       "tp": "https://www.trustpilot.com/review/www.namesilo.com",
       "live": false,
       "checked": "2026-12-29"
