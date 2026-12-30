@@ -1,5 +1,5 @@
-@font-face{font-family:"DM Sans";src:url(/fonts/dmsans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-@font-face{font-family:"Source Sans 3";src:url(/fonts/sourcesans3.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/fonts/dmsans-2.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(/fonts/sourcesans3-2.woff2) format("woff2");font-weight:400 700;font-display:swap}
 
 :root{
   /* page: deep green-black with a soft green glow, as on the promo artwork */
