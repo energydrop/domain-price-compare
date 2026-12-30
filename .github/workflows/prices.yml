@@ -14,6 +14,10 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/update-prices.mjs
+        env:   # optional; a registrar without its key keeps the prices read by hand
+          NAMESILO_KEY: ${{ secrets.NAMESILO_KEY }}
+          NAMECOM_USER: ${{ secrets.NAMECOM_USER }}
+          NAMECOM_TOKEN: ${{ secrets.NAMECOM_TOKEN }}
       - name: Commit prices.json
         run: |
           git config user.name "price-bot"
