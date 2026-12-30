@@ -6,7 +6,7 @@
 //   promo   - optional lower first-year price that needs a code or is for new customers
 //   prepaid - optional total when paying for that many years up front
 // Site version. Raise it, with BUILD in tool.js, whenever the pages change.
-export const BUILD = 14;
+export const BUILD = 15;
 export const CHECKED = '2026-12-29';
 export const RATINGS_CHECKED = '2026-12-29';
 export const REGISTRARS = [
@@ -775,6 +775,23 @@ export const TLDS = {
    "note": "sale price"
   }
  ]
+};
+
+// Extensions the registry only sells in blocks of years (.ai: two at a time, for both
+// registration and renewal). "first" is the price of the first block, "renew" the price of
+// each later block, and "prepaid" keys are total years. These live apart from TLDS so that
+// older copies of the browser extension, which assume one-year prices, never show them.
+// Left out: IONOS (price of the second year not stated) and DreamHost (renewal not stated).
+export const BLOCKS = {
+ "ai": { "years": 2, "checked": "2026-12-30", "rows": [
+  { "name": "Spaceship", "first": 159.96, "renew": 159.96 },
+  { "name": "Dynadot", "first": 171.20, "renew": 171.20 },
+  { "name": "Namecheap", "first": 179.96, "renew": 229.96, "prepaid": { "4": 359.92 } },
+  { "name": "Hostinger", "first": 199.98, "renew": 219.98, "note": "sale price", "promo": { "price": 159.99, "code": "", "who": "new customers" }, "prepaid": { "10": 969.91 } },
+  { "name": "NameSilo", "first": 199.98, "renew": 199.98 },
+  { "name": "Name.com", "first": 199.98, "renew": 199.98 },
+  { "name": "GoDaddy", "first": 209.98, "renew": 319.98, "note": "sale price" }
+ ] }
 };
 
 // Where to ask whether a name is registered (RDAP). The update script refreshes

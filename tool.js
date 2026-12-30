@@ -1,5 +1,5 @@
 // Version of the site this file belongs to. Raise it together with BUILD in scripts/data.mjs.
-const BUILD = 14;
+const BUILD = 15;
 // Price comparison table for the home page. Prices come from /prices.json,
 // which a scheduled job rebuilds every six hours.
 const $ = id => document.getElementById(id);
@@ -102,7 +102,9 @@ function queueCheck() {
 }
 
 // Extensions we have prices for: .com plus whatever the price file lists.
-const tldList = () => ['com', ...Object.keys(data.tlds || {})];
+const tldList = () => ['com', ...Object.keys(data.tlds || {}), ...Object.keys(data.blocks || {})];
+// How many years the registry sells at a time: 1 for most extensions, 2 for .ai.
+const blockOf = tld => ((data.blocks || {})[tld] || {}).years || 1;
 const pickedTld = () => picked('tld') || 'com';
 // Splits what was typed into the full name, its label and its extension.
 function parse() {
@@ -116,9 +118,11 @@ function parse() {
 function rowsFor(tld) {
   if (tld === 'com') return data.registrars;
   const meta = new Map(data.registrars.map(r => [r.name, r]));
-  return ((data.tlds || {})[tld] || []).filter(r => meta.has(r.name)).map(r => {
+  const block = blockOf(tld);
+  const rows = block > 1 ? data.blocks[tld].rows : (data.tlds || {})[tld] || [];
+  return rows.filter(r => meta.has(r.name)).map(r => {
     const m = meta.get(r.name);
-    return { name: r.name, first: r.first, renew: r.renew, note: r.note || '', promo: r.promo, prepaid: r.prepaid, live: r.live,
+    return { name: r.name, block, first: r.first, renew: r.renew, note: r.note || '', promo: r.promo, prepaid: r.prepaid, live: r.live,
       url: m.url, deep: m.deep, trustpilot: m.trustpilot, reviews: m.reviews, tp: m.tp, affiliate: m.affiliate };
   });
 }
@@ -143,10 +147,10 @@ const promos = () => $('f-promo').checked;
 const flat = x => Math.abs(x.first - x.renew) < 0.005;
 // First-year price shown: the price anyone gets, or the promo price when promos are switched on.
 const firstOf = x => (promos() && x.promo) ? x.promo.price : x.first;
-// Cheapest way to hold the name for n years: pay yearly (first year, then renewals),
+// Cheapest way to hold the name for n years: pay as you go (first term, then renewals),
 // or the registrar's own up-front price for that many years when it has one.
 function cost(x, n) {
-  const yearly = firstOf(x) + (n - 1) * x.renew;
+  const yearly = firstOf(x) + (n / (x.block || 1) - 1) * x.renew;
   const pre = x.prepaid && x.prepaid[String(n)];
   return (pre && pre < yearly - 0.005) ? { amount: pre, prepaid: true } : { amount: yearly, prepaid: false };
 }
@@ -163,6 +167,8 @@ function draw() {
   const known = tldList().includes(p.tld);
   syncTld(p);
   if (!loadFailed) $('note').textContent = '';
+  const block = blockOf(known ? p.tld : 'com');
+  syncTerms(block);
   const n = years(), key = picked('sort') || 'total';
   const val = x => key === 'first' ? firstOf(x) : key === 'renew' ? x.renew : total(x, n);
   // Prices are shown only when there is something to buy: no name typed yet, a name that
@@ -182,6 +188,8 @@ function draw() {
       : 'Use letters, numbers and hyphens only, with no spaces.';
   }
   $('th-total').textContent = n === 1 ? '1-year total' : n + '-year total';
+  $('th-first').textContent = block > 1 ? 'First ' + block + ' years' : 'First year';
+  $('th-renew').textContent = block > 1 ? 'Each ' + block + ' years after' : 'Each year after';
   ['first', 'renew', 'total'].forEach(k => $('th-' + k).classList.toggle('on', k === key));
   const all = rowsFor(known ? p.tld : 'com');
   const rows = all.filter(matches).sort((a, b) => val(a) - val(b));
@@ -193,7 +201,7 @@ function draw() {
   if (all.length) {
     const live = all.filter(r => r.live).length;
     $('fine').textContent = 'Standard ' + ext + ' prices in US dollars, last checked ' + when(data.updated) + '. ' + live + ' of ' + all.length +
-      ' update automatically and the rest are read by hand from each registrar\'s own site. Totals use the first-year price for year one and the renewal price after that, or the registrar\'s own multi-year price when that is lower. Promo prices are left out unless you switch them on. Confirm the price at checkout.' +
+      ' update automatically and the rest are read by hand from each registrar\'s own site. ' + (block > 1 ? 'The registry sells ' + ext + ' names ' + block + ' years at a time, so every price here is for ' + block + ' years. Totals use the first price for the first ' + block + ' years' : 'Totals use the first-year price for year one') + ' and the renewal price after that, or the registrar\'s own multi-year price when that is lower. Promo prices are left out unless you switch them on. Confirm the price at checkout.' +
       (data.ratingsChecked ? ' Trustpilot scores were read on ' + when(data.ratingsChecked + 'T12:00:00Z') + '.' : '');
   }
   $('reset').hidden = !filtered;
@@ -208,7 +216,7 @@ function draw() {
     tr.appendChild(el('td', 'rank', String(i + 1)));
     const who = el('td', 'who');
     who.appendChild(el('b', '', x.name));
-    if (i === 0 && rows.length > 1) who.appendChild(el('span', 'tag', key === 'first' ? 'Lowest first year' : key === 'renew' ? 'Lowest renewal' : 'Lowest total'));
+    if (i === 0 && rows.length > 1) who.appendChild(el('span', 'tag', key === 'first' ? (block > 1 ? 'Lowest first ' + block + ' years' : 'Lowest first year') : key === 'renew' ? 'Lowest renewal' : 'Lowest total'));
     if (x.trustpilot) {
       const sub = el('span', 'sub');
       const holder = x.tp ? el('a') : sub;
@@ -253,14 +261,16 @@ function draw() {
 function verdict(rows, n) {
   const v = $('verdict');
   v.textContent = '';
-  if (rows.length < 2 || n === 1) return;
+  const block = (rows[0] || {}).block || 1;
+  if (rows.length < 2 || n === block) return;
+  const start = block > 1 ? 'first ' + block + ' years' : 'first year';
   const a = [...rows].sort((x, y) => firstOf(x) - firstOf(y))[0];
   const b = [...rows].sort((x, y) => total(x, n) - total(y, n))[0];
   const span = n + ' years';
   if (a.name === b.name) {
-    v.textContent = a.name + ' is the cheapest of these for the first year (' + usd(firstOf(a)) + ') and over ' + span + ' (' + usd(total(a, n)) + ').';
+    v.textContent = a.name + ' is the cheapest of these for the ' + start + ' (' + usd(firstOf(a)) + ') and over ' + span + ' (' + usd(total(a, n)) + ').';
   } else {
-    v.textContent = a.name + ' has the lowest first-year price at ' + usd(firstOf(a)) + ', but over ' + span + ' it comes to ' +
+    v.textContent = a.name + ' has the lowest price for the ' + start + ' at ' + usd(firstOf(a)) + ', but over ' + span + ' it comes to ' +
       usd(total(a, n)) + '. ' + b.name + ' costs ' + usd(total(b, n)) + ' for the same ' + span + ', which is ' + usd(total(a, n) - total(b, n)) + ' less.';
   }
 }
@@ -280,6 +290,23 @@ function buildTldPicker() {
     });
     l.appendChild(r); l.appendChild(el('span', '', '.' + t)); box.appendChild(l);
   });
+}
+// Shows only the lengths that can be bought: 1, 2, 3, 5 or 10 years, or multiples of the
+// block (2, 4, 6 or 10 for .ai). Remembers the last ordinary choice for switching back.
+let termBlock = 1, lastPlain = '3';
+function syncTerms(block) {
+  if (block === termBlock) { if (block === 1) lastPlain = picked('years') || lastPlain; return; }
+  const want = block > 1 ? { 1: '2', 2: '2', 3: '4', 5: '6', 10: '10' }[picked('years')] || '4' : lastPlain;
+  if (termBlock === 1) lastPlain = picked('years') || lastPlain;
+  termBlock = block;
+  document.querySelectorAll('input[name="years"]').forEach(r => {
+    const n = Number(r.value);
+    const show = block > 1 ? n % block === 0 : [1, 2, 3, 5, 10].includes(n);
+    r.parentElement.hidden = !show;
+    r.checked = r.value === want;
+  });
+  document.querySelector('input[name="sort"][value="first"]').nextElementSibling.textContent = block > 1 ? 'First ' + block + ' years' : 'First year';
+  $('f-flat').nextElementSibling.textContent = block > 1 ? 'Same price every time' : 'Same price every year';
 }
 // Keeps the extension picker in step with an extension typed in the box.
 function syncTld(p) {

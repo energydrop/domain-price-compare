@@ -226,5 +226,5 @@ article .btn{margin-top:20px}
 /* extension picker: ten choices wrap into rows instead of overflowing */
 #tlds{flex-wrap:wrap;max-width:100%}
 @media (max-width:640px){
-  #tlds{display:grid;grid-template-columns:repeat(5,1fr)}
+  #tlds{display:grid;grid-template-columns:repeat(6,1fr)}
 }

@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-30T17:15:53.098Z",
-  "build": 14,
+  "build": 15,
   "tld": "com",
   "ratingsChecked": "2026-12-29",
   "registrars": [
@@ -998,6 +998,75 @@
         "checked": "2026-12-30"
       }
     ]
+  },
+  "blocks": {
+    "ai": {
+      "years": 2,
+      "rows": [
+        {
+          "name": "Spaceship",
+          "first": 159.96,
+          "renew": 159.96,
+          "live": false,
+          "checked": "2026-12-30"
+        },
+        {
+          "name": "Dynadot",
+          "first": 171.2,
+          "renew": 171.2,
+          "live": false,
+          "checked": "2026-12-30"
+        },
+        {
+          "name": "Namecheap",
+          "first": 179.96,
+          "renew": 229.96,
+          "prepaid": {
+            "4": 359.92
+          },
+          "live": false,
+          "checked": "2026-12-30"
+        },
+        {
+          "name": "Hostinger",
+          "first": 199.98,
+          "renew": 219.98,
+          "note": "sale price",
+          "promo": {
+            "price": 159.99,
+            "code": "",
+            "who": "new customers"
+          },
+          "prepaid": {
+            "10": 969.91
+          },
+          "live": false,
+          "checked": "2026-12-30"
+        },
+        {
+          "name": "NameSilo",
+          "first": 199.98,
+          "renew": 199.98,
+          "live": false,
+          "checked": "2026-12-30"
+        },
+        {
+          "name": "Name.com",
+          "first": 199.98,
+          "renew": 199.98,
+          "live": false,
+          "checked": "2026-12-30"
+        },
+        {
+          "name": "GoDaddy",
+          "first": 209.98,
+          "renew": 319.98,
+          "note": "sale price",
+          "live": false,
+          "checked": "2026-12-30"
+        }
+      ]
+    }
   },
   "rdap": {
     "com": "https://rdap.verisign.com/com/v1/",
