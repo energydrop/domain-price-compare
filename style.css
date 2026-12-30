@@ -153,7 +153,7 @@ article .btn{margin-top:20px}
   a.go{padding:8px 10px;font-size:15px}
   td.rank{width:24px}
 }
-@media (max-width:760px){
+@media (max-width:940px){
   body{font-size:17px}
   .controls{gap:16px}
   .pick{width:100%}
@@ -175,6 +175,8 @@ article .btn{margin-top:20px}
   th.r:not(.on),td.num:not(.on){display:none}
   td.who b{font-size:17px}
   a.go{padding:8px 10px;font-size:15px;white-space:normal;text-align:center}
-  td.act{white-space:normal;width:118px}
+  td.act{white-space:normal;width:112px}
+  td.num{white-space:normal}
+  td.num .amt{white-space:nowrap}
   h2{margin-top:56px}
 }
