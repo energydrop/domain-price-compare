@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T21:18:54.856Z",
+  "updated": "2026-12-30T21:22:10.680Z",
   "build": 17,
   "tld": "com",
   "ratingsChecked": "2026-12-29",
@@ -1529,6 +1529,11 @@
     "com": "https://rdap.verisign.com/com/v1/",
     "net": "https://rdap.verisign.com/net/v1/",
     "org": "https://rdap.publicinterestregistry.org/rdap/",
-    "io": "https://rdap.identitydigital.services/rdap/"
+    "io": "https://rdap.identitydigital.services/rdap/",
+    "app": "https://pubapi.registry.google/rdap/",
+    "dev": "https://pubapi.registry.google/rdap/",
+    "xyz": "https://rdap.centralnic.com/xyz/",
+    "ai": "https://rdap.identitydigital.services/rdap/",
+    "info": "https://rdap.identitydigital.services/rdap/"
   }
 }
