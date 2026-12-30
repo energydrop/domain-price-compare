@@ -14,10 +14,10 @@
 <meta property="og:image" content="https://dotpricecheck.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DotPriceCheck", "url": "https://dotpricecheck.com/"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is DotPriceCheck free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The website and the browser extension are free, with no account needed."}}, {"@type": "Question", "name": "Does it check whether a domain is available?", "acceptedAnswer": {"@type": "Answer", "text": "No. It compares the standard price each registrar charges for a .com name. The registrar tells you whether the exact name is available when you search it there."}}, {"@type": "Question", "name": "How current are the prices?", "acceptedAnswer": {"@type": "Answer", "text": "The price list is rebuilt several times a day. Some prices are read automatically from a registrar's public feed. The others are checked by hand, and the note under the table shows the date. Always confirm at checkout."}}, {"@type": "Question", "name": "Why do you only list some registrars?", "acceptedAnswer": {"@type": "Answer", "text": "We list up to ten registrars, and only those rated 4.0 or higher on Trustpilot when we checked."}}, {"@type": "Question", "name": "Does a registrar pay to rank higher?", "acceptedAnswer": {"@type": "Answer", "text": "No. The table is sorted only by price. Some links are affiliate links, which may earn us a commission at no extra cost to you, but that never changes the order."}}, {"@type": "Question", "name": "Why does the 3-year total matter?", "acceptedAnswer": {"@type": "Answer", "text": "Because many registrars discount the first year and charge about double at renewal. The cheapest first year is often not the cheapest over time."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is DotPriceCheck free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The website and the browser extension are free, with no account needed."}}, {"@type": "Question", "name": "Does it check whether a domain is available?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for .com names. As you type, the page looks the name up in the public .com registry and tells you if it is already registered. A name shown as available can still be premium-priced or reserved, so the registrar's checkout has the final word."}}, {"@type": "Question", "name": "How current are the prices?", "acceptedAnswer": {"@type": "Answer", "text": "The price list is rebuilt several times a day. Some prices are read automatically from a registrar's public feed. The others are checked by hand, and the note under the table shows the date. Always confirm at checkout."}}, {"@type": "Question", "name": "Why do you only list some registrars?", "acceptedAnswer": {"@type": "Answer", "text": "We list up to ten registrars, and only those rated 4.0 or higher on Trustpilot when we checked."}}, {"@type": "Question", "name": "Does a registrar pay to rank higher?", "acceptedAnswer": {"@type": "Answer", "text": "No. The table is sorted only by price. Some links are affiliate links, which may earn us a commission at no extra cost to you, but that never changes the order."}}, {"@type": "Question", "name": "Why does the 3-year total matter?", "acceptedAnswer": {"@type": "Answer", "text": "Because many registrars discount the first year and charge about double at renewal. The cheapest first year is often not the cheapest over time."}}]}</script>
 <link rel="canonical" href="https://dotpricecheck.com/">
 <link rel="icon" href="/icon.svg">
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body>
 <div class="head-rule"><header class="site-head"><a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">DotPriceCheck</a><nav><a href="/#compare">Compare</a><a href="/guides/">Guides</a><a href="/about.html">About</a></nav></header></div>
@@ -28,7 +28,8 @@
   <section class="sheet" id="compare" aria-label="Price comparison">
     <div class="ask">
       <label for="domain">Domain name you want</label>
-      <input id="domain" type="text" value="yourshop.com" spellcheck="false" autocomplete="off" autocapitalize="off">
+      <input id="domain" type="text" placeholder="yourshop.com" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="avail">
+      <p id="avail" class="avail" role="status"></p>
     </div>
     <div class="controls">
       <fieldset class="pick">
@@ -69,7 +70,7 @@
   <ul class="facts">
     <li><h3>Sorted by price, nothing else</h3><p>No registrar can pay to move up. Companies that pay us nothing sit in the same table as those that do.</p></li>
     <li><h3>Only registrars people rate well</h3><p>Every company listed scored 4.0 or higher on Trustpilot when we checked.</p></li>
-    <li><h3>What you type stays with you</h3><p>The comparison runs in your browser. The name you enter is not sent to us, and the site has no trackers.</p></li>
+    <li><h3>Nothing you type comes to us</h3><p>The comparison runs in your browser. To see if a name is taken, your browser asks the public .com registry lookup directly. The site has no trackers.</p></li>
   </ul>
 
   <div class="ad-slot" data-slot="home-below-table" hidden></div>
@@ -94,13 +95,13 @@
   <p>The same table is coming as a free Chrome extension, so you can check a price without leaving the page you are on. <span class="soon">It is in review at the Chrome Web Store.</span> <a href="https://www.youtube.com/watch?v=ti4Z6Z68Zks" rel="noopener">Watch the 26-second video</a></p>
 
   <h2>What this tool does not do</h2>
-  <p>It compares standard .com prices. It does not check whether a name is still available, and it does not cover premium or already-owned names. Confirm the final price at the registrar's checkout.</p>
+  <p>It covers .com names at standard prices. The availability check tells you whether a name is already registered, but it cannot see premium pricing or names a registry has reserved, so a name shown as available can still cost more or be refused. Confirm the name and the final price at the registrar's checkout.</p>
 
   <div class="ad-slot" data-slot="home-before-questions" hidden></div>
 
   <h2 id="faq">Questions</h2>
   <details class="faq"><summary>Is DotPriceCheck free?</summary><p>Yes. The website and the browser extension are free, with no account needed.</p></details>
-  <details class="faq"><summary>Does it check whether a domain is available?</summary><p>No. It compares the standard price each registrar charges for a .com name. The registrar tells you whether the exact name is available when you search it there.</p></details>
+  <details class="faq"><summary>Does it check whether a domain is available?</summary><p>Yes, for .com names. As you type, the page looks the name up in the public .com registry and tells you if it is already registered. A name shown as available can still be premium-priced or reserved, so the registrar's checkout has the final word.</p></details>
   <details class="faq"><summary>How current are the prices?</summary><p>The price list is rebuilt several times a day. Some prices are read automatically from a registrar's public feed. The others are checked by hand, and the note under the table shows the date. Always confirm at checkout.</p></details>
   <details class="faq"><summary>Why do you only list some registrars?</summary><p>We list up to ten registrars, and only those rated 4.0 or higher on Trustpilot when we checked.</p></details>
   <details class="faq"><summary>Does a registrar pay to rank higher?</summary><p>No. The table is sorted only by price. Some links are affiliate links, which may earn us a commission at no extra cost to you, but that never changes the order.</p></details>
@@ -128,6 +129,6 @@
   </div>
   <div class="legal"><p>DotPriceCheck is independent and is not owned by or affiliated with any registrar. Registrar names belong to their owners. Some links are affiliate links; the table is always sorted by price.</p></div>
 </div></footer>
-<script src="/tool.js?v=3"></script>
+<script src="/tool.js?v=4"></script>
 </body>
 </html>
