@@ -42,3 +42,7 @@ a.go.home{background:transparent;color:var(--accent);border:1px solid var(--acce
 .guides span{display:block;font-weight:400;color:var(--mute);font-size:15px;margin-top:4px}
 article h1{font-size:36px}
 article li{margin-bottom:8px}
+
+.faq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:10px 0 0;color:var(--mute)}
