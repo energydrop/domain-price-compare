@@ -1,7 +1,7 @@
 // Builds prices.json for the website and the browser extension.
 // Run by GitHub Actions on a schedule (.github/workflows/prices.yml).
 import { writeFileSync } from "node:fs";
-import { CHECKED, RATINGS_CHECKED, REGISTRARS, TLDS, RDAP } from "./data.mjs";
+import { BUILD, CHECKED, RATINGS_CHECKED, REGISTRARS, TLDS, RDAP } from "./data.mjs";
 
 const now = new Date().toISOString();
 const today = now.slice(0, 10);
@@ -53,5 +53,5 @@ try {
   console.log("IANA RDAP list failed, keeping fallbacks (" + err + ")");
 }
 
-writeFileSync("prices.json", JSON.stringify({ updated: now, tld: "com", ratingsChecked: RATINGS_CHECKED, registrars, tlds, rdap }, null, 2) + "\n");
+writeFileSync("prices.json", JSON.stringify({ updated: now, build: BUILD, tld: "com", ratingsChecked: RATINGS_CHECKED, registrars, tlds, rdap }, null, 2) + "\n");
 console.log("wrote prices.json:", registrars.length, "registrars;", Object.entries(tlds).map(([t, r]) => t + " " + r.length).join(", "), "; rdap", Object.keys(rdap).join(","));

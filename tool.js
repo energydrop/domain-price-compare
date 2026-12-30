@@ -1,3 +1,5 @@
+// Version of the site this file belongs to. Raise it together with BUILD in scripts/data.mjs.
+const BUILD = 14;
 // Price comparison table for the home page. Prices come from /prices.json,
 // which a scheduled job rebuilds every six hours.
 const $ = id => document.getElementById(id);
@@ -289,6 +291,13 @@ async function start() {
     const res = await fetch('/prices.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     data = await res.json();
+    // The price file names the newest version of the site. If this page is an older copy
+    // from the browser's cache, load the new one once.
+    if (data.build > BUILD) {
+      let done = false;
+      try { done = sessionStorage.getItem('dpc-build') === String(data.build); sessionStorage.setItem('dpc-build', String(data.build)); } catch (e) {}
+      if (!done) { location.replace(location.pathname + '?b=' + data.build); return; }
+    }
     buildTldPicker();
   } catch (e) {
     loadFailed = true;
