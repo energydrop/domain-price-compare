@@ -3,40 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DotPriceCheck - see what every registrar charges for your domain</title>
+<title>DotPriceCheck - compare .com domain prices across registrars</title>
 <meta name="description" content="A free browser extension that compares .com domain prices across well-rated registrars: first year, renewal and 3-year total.">
-<link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://dotpricecheck.com/">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header><img src="icon.svg" alt=""><a href="./">DotPriceCheck</a></header>
+<header><img src="/icon.svg" alt=""><a href="/">DotPriceCheck</a><nav><a href="/#compare">Compare</a><a href="/guides/">Guides</a></nav></header>
 <main>
   <h1>See what every registrar charges for the same domain.</h1>
-  <p class="lead">Type the .com name you want. Get the first-year price, the renewal price and the 3-year total at each registrar, side by side.</p>
-  <span class="btn off">Coming soon to the Chrome Web Store</span>
+  <p class="lead">Type the .com name you want. Compare the first-year price, the renewal price and the 3-year total, side by side.</p>
 
-  <h2>How it works</h2>
-  <ul class="steps">
-    <li><b>1. Type a name</b>Open the extension and enter the domain you want, like yourshop.com.</li>
-    <li><b>2. Compare</b>See each registrar's first-year price, renewal price and any promo code, cheapest first.</li>
-    <li><b>3. Buy where you choose</b>Click a registrar to go to its site. You buy from the registrar, not from us.</li>
-  </ul>
+  <div class="tool" id="compare">
+    <div class="bar">
+      <input id="domain" type="text" value="yourshop.com" spellcheck="false" autocomplete="off" aria-label="Domain name">
+      <select id="sort" aria-label="Sort by">
+        <option value="first">Cheapest first year</option>
+        <option value="renew">Cheapest renewal</option>
+        <option value="three">Cheapest over 3 years</option>
+      </select>
+    </div>
+    <p id="note"></p>
+    <div class="wrap"><table>
+      <thead><tr><th>Registrar</th><th>First year</th><th>Renewal / yr</th><th>3-year total</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="fine" id="fine"></p>
+  </div>
 
   <h2>Why renewal price matters</h2>
-  <p>Many registrars sell the first year cheaply and charge about double every year after. DotPriceCheck shows the renewal price and the 3-year total next to the first-year price, so the real cost is visible before you buy.</p>
+  <p>Many registrars sell the first year cheaply and charge about double every year after. DotPriceCheck puts the renewal price and the 3-year total next to the first-year price, so the real cost is visible before you buy. <a href="/guides/domain-renewal-prices.html">Read the full guide.</a></p>
 
-  <h2>What it does not do</h2>
+  <h2>Browser extension</h2>
+  <p>The same comparison is coming as a free Chrome extension, so you can check a price without leaving the page you are on.</p>
+  <span class="btn off">Coming soon to the Chrome Web Store</span>
+
+  <h2>Guides</h2>
+  <ul class="guides">
+    <li><a href="/guides/domain-renewal-prices.html">Why domain renewal prices are higher<span>How first-year discounts work and what to check before you buy.</span></a></li>
+    <li><a href="/guides/what-is-a-domain-registrar.html">What a domain registrar is<span>Who actually sells domains, and why prices differ.</span></a></li>
+    <li><a href="/guides/how-to-transfer-a-domain.html">How to transfer a domain<span>Moving a domain to a cheaper registrar, step by step.</span></a></li>
+  </ul>
+
+  <h2>What this tool does not do</h2>
   <p>It compares standard .com prices. It does not check whether a name is still available, and it does not cover premium or already-owned names. Always confirm the final price at the registrar's checkout.</p>
 
   <h2 id="disclosure">Affiliate disclosure</h2>
   <div class="box">
-    <p>Some links in the extension are affiliate links. If you click one and buy, the registrar may pay us a commission, at no extra cost to you.</p>
+    <p>Some registrar links on this site and in the extension are affiliate links. If you click one and buy, the registrar may pay us a commission, at no extra cost to you.</p>
     <p style="margin:0">Registrars are always sorted by price, never by commission. Registrars with no affiliate program are listed too.</p>
   </div>
 </main>
 <footer>
-  <a href="privacy.html">Privacy policy</a><a href="#disclosure">Affiliate disclosure</a><a href="mailto:energydrop98@gmail.com">Contact: energydrop98@gmail.com</a>
+  <a href="/privacy.html">Privacy policy</a><a href="#disclosure">Affiliate disclosure</a><a href="/guides/">Guides</a><a href="mailto:energydrop98@gmail.com">Contact: energydrop98@gmail.com</a>
   <p style="margin-top:10px">DotPriceCheck is independent and is not owned by or affiliated with any registrar. Registrar names belong to their owners.</p>
 </footer>
+<script src="/tool.js"></script>
 </body>
 </html>

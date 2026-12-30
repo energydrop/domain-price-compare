@@ -19,3 +19,26 @@ p{margin:0 0 14px}
 a{color:var(--accent)}
 footer{color:var(--mute);font-size:14px;padding-top:36px;padding-bottom:40px;border-top:1px solid var(--line);margin-top:48px}
 footer a{margin-right:14px}
+nav{margin-left:auto;display:flex;gap:22px;font-size:15px}
+nav a{font-weight:600;font-size:15px;color:var(--mute)}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:26px 0 8px}
+.bar{display:flex;gap:10px;flex-wrap:wrap}
+.bar input{flex:1 1 240px;font:inherit;font-size:19px;padding:12px 14px;border:2px solid var(--accent);border-radius:11px;background:var(--bg);color:var(--ink)}
+.bar select{font:inherit;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink)}
+#note{min-height:20px;margin:6px 0 0;font-size:14px;color:#a86b00}
+.wrap{overflow-x:auto;margin-top:6px}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+td.num{font-variant-numeric:tabular-nums;font-weight:650}
+tr.best{background:rgba(47,191,127,.14)}
+.sub{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.code{font:13px ui-monospace,Menlo,Consolas,monospace;border:1px dashed var(--line);border-radius:6px;padding:2px 7px;background:transparent;color:var(--ink);cursor:pointer}
+a.go{display:inline-block;padding:7px 13px;border-radius:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;font-size:14px}
+a.go.home{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.fine{font-size:13px;color:var(--mute);margin:10px 0 0}
+.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0;padding:0;list-style:none}
+.guides a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);font-weight:700}
+.guides span{display:block;font-weight:400;color:var(--mute);font-size:15px;margin-top:4px}
+article h1{font-size:36px}
+article li{margin-bottom:8px}
