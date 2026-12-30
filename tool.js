@@ -5,15 +5,14 @@ const usd = x => '$' + x.toFixed(2);
 let data = { registrars: [] };
 let loadFailed = false;
 
-// Availability. Looks a .com name up in the registry's public RDAP service
-// (run by Verisign). 404 means nobody has registered the name.
-const RDAP = 'https://rdap.verisign.com/com/v1/domain/';
+// Availability. Looks the name up in that extension's public registry service (RDAP).
+// 404 means nobody has registered the name.
+const rdapBase = tld => (data.rdap || {})[tld] || (tld === 'com' ? 'https://rdap.verisign.com/com/v1/' : '');
 const seen = new Map();            // name -> { state, since }
 let avail = { name: '', state: 'idle' };
 let timer = 0, ctrl = null;
 
-function valid(name) {
-  const label = name.slice(0, -4);
+function valid(label) {
   return /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(label) && !/^..--/.test(label);
 }
 function showAvail() {
@@ -43,7 +42,7 @@ async function lookup(name) {
   const mine = ctrl;
   const kill = setTimeout(() => mine.abort(), 8000);
   try {
-    const res = await fetch(RDAP + encodeURIComponent(name), { signal: mine.signal, headers: { Accept: 'application/rdap+json' } });
+    const res = await fetch(rdapBase(name.slice(name.indexOf('.') + 1)) + 'domain/' + encodeURIComponent(name), { signal: mine.signal, headers: { Accept: 'application/rdap+json' } });
     let state, since;
     if (res.status === 404) state = 'free';
     else if (res.ok) {
@@ -64,16 +63,37 @@ async function lookup(name) {
 function queueCheck() {
   clearTimeout(timer);
   if (ctrl) { ctrl.abort(); ctrl = null; }
-  let d = clean($('domain').value);
-  if (!d) return setAvail('', 'idle');
-  if (!d.includes('.')) d += '.com';
-  if (!d.endsWith('.com')) return setAvail(d, 'other');
-  if (!valid(d)) return setAvail(d, 'invalid');
-  if (seen.has(d)) return lookup(d);
-  setAvail(d, 'checking');
-  timer = setTimeout(() => lookup(d), 500);
+  const p = parse();
+  if (!p.name) return setAvail('', 'idle');
+  if (!valid(p.label) || (p.tld.includes('.') && !tldList().includes(p.tld))) return setAvail(p.name, 'invalid');
+  if (!tldList().includes(p.tld)) return setAvail(p.name, 'other');
+  if (!rdapBase(p.tld)) return setAvail(p.name, 'error');
+  if (seen.has(p.name)) return lookup(p.name);
+  setAvail(p.name, 'checking');
+  timer = setTimeout(() => lookup(p.name), 500);
 }
 
+// Extensions we have prices for: .com plus whatever the price file lists.
+const tldList = () => ['com', ...Object.keys(data.tlds || {})];
+const pickedTld = () => picked('tld') || 'com';
+// Splits what was typed into the full name, its label and its extension.
+function parse() {
+  const raw = clean($('domain').value);
+  if (!raw) return { name: '', label: '', tld: pickedTld(), typedTld: false };
+  const dot = raw.indexOf('.');
+  if (dot < 0) return { name: raw + '.' + pickedTld(), label: raw, tld: pickedTld(), typedTld: false };
+  return { name: raw, label: raw.slice(0, dot), tld: raw.slice(dot + 1), typedTld: true };
+}
+// Price rows for one extension, each with the registrar's link and rating attached.
+function rowsFor(tld) {
+  if (tld === 'com') return data.registrars;
+  const meta = new Map(data.registrars.map(r => [r.name, r]));
+  return ((data.tlds || {})[tld] || []).filter(r => meta.has(r.name)).map(r => {
+    const m = meta.get(r.name);
+    return { name: r.name, first: r.first, renew: r.renew, note: r.note || '', promo: r.promo, prepaid: r.prepaid, live: r.live,
+      url: m.url, deep: m.deep, trustpilot: m.trustpilot, reviews: m.reviews, tp: m.tp, affiliate: m.affiliate };
+  });
+}
 function clean(v) {
   return v.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
 }
@@ -110,37 +130,48 @@ function matches(x) {
   return true;
 }
 function draw() {
-  let d = clean($('domain').value), note = '';
-  if (d && !d.includes('.')) d += '.com';
-  else if (d && !d.endsWith('.com')) note = 'These are .com prices. Other extensions cost different amounts.';
-  if (!loadFailed) $('note').textContent = note;
+  const p = parse();
+  const d = p.name;
+  const known = tldList().includes(p.tld);
+  syncTld(p);
+  if (!loadFailed) $('note').textContent = '';
   const n = years(), key = picked('sort') || 'total';
   const val = x => key === 'first' ? firstOf(x) : key === 'renew' ? x.renew : total(x, n);
   // Prices are shown only when there is something to buy: no name typed yet, a name that
   // is free, or a name we could not check. A taken or invalid name hides the table.
   const mine = avail.name === d;
-  const hide = Boolean(d) && mine && (avail.state === 'taken' || avail.state === 'invalid' || avail.state === 'checking');
+  const hide = Boolean(d) && mine && (avail.state === 'taken' || avail.state === 'invalid' || avail.state === 'checking' || avail.state === 'other');
   $('results').hidden = hide;
-  $('blocked').hidden = !(mine && d && (avail.state === 'taken' || avail.state === 'invalid'));
+  $('blocked').hidden = !(mine && d && (avail.state === 'taken' || avail.state === 'invalid' || avail.state === 'other'));
   if (!$('blocked').hidden) {
+    const list = tldList().map(t => '.' + t).join(', ');
     $('blocked-title').textContent = avail.state === 'taken'
       ? d + ' is already registered' + (avail.since ? ' (since ' + avail.since + ').' : '.')
-      : 'That is not a valid domain name.';
+      : avail.state === 'other' ? 'We do not have .' + p.tld + ' prices yet.' : 'That is not a valid domain name.';
     $('blocked-text').textContent = avail.state === 'taken'
-      ? 'Someone else owns this name, so there is no price to compare. Type a different name to see what each registrar charges.'
+      ? 'Someone else owns this name, so there is no price to compare. Try a different name or another extension.'
+      : avail.state === 'other' ? 'Prices are available for ' + list + '. Pick one of those to compare.'
       : 'Use letters, numbers and hyphens only, with no spaces.';
   }
   $('th-total').textContent = n === 1 ? '1-year total' : n + '-year total';
   ['first', 'renew', 'total'].forEach(k => $('th-' + k).classList.toggle('on', k === key));
-  const rows = data.registrars.filter(matches).sort((a, b) => val(a) - val(b));
-  const filtered = rows.length !== data.registrars.length;
-  $('count').textContent = data.registrars.length
-    ? (filtered ? 'Showing ' + rows.length + ' of ' + data.registrars.length + ' registrars.' : 'Showing all ' + rows.length + ' registrars.')
+  const all = rowsFor(known ? p.tld : 'com');
+  const rows = all.filter(matches).sort((a, b) => val(a) - val(b));
+  const filtered = rows.length !== all.length;
+  const ext = '.' + (known ? p.tld : 'com');
+  $('count').textContent = all.length
+    ? (filtered ? 'Showing ' + rows.length + ' of ' + all.length + ' registrars with a ' + ext + ' price.' : 'Showing all ' + rows.length + ' registrars with a ' + ext + ' price.')
     : '';
+  if (all.length) {
+    const live = all.filter(r => r.live).length;
+    $('fine').textContent = 'Standard ' + ext + ' prices in US dollars, last checked ' + when(data.updated) + '. ' + live + ' of ' + all.length +
+      ' update automatically and the rest are read by hand from each registrar\'s own site. Totals use the first-year price for year one and the renewal price after that, or the registrar\'s own multi-year price when that is lower. Promo prices are left out unless you switch them on. Confirm the price at checkout.' +
+      (data.ratingsChecked ? ' Trustpilot scores were read on ' + when(data.ratingsChecked + 'T12:00:00Z') + '.' : '');
+  }
   $('reset').hidden = !filtered;
   const tb = $('rows');
   tb.textContent = '';
-  if (!rows.length && data.registrars.length) {
+  if (!rows.length && all.length) {
     const tr = el('tr', 'empty'); const td = el('td', '', 'No registrar matches all of these filters. Clear one to see prices again.');
     td.colSpan = 6; tr.appendChild(td); tb.appendChild(tr);
   }
@@ -209,15 +240,30 @@ function when(iso) {
   const d = new Date(iso);
   return isNaN(d) ? String(iso).slice(0, 10) : d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
+function buildTldPicker() {
+  const box = $('tlds');
+  box.textContent = '';
+  tldList().forEach((t, i) => {
+    const l = el('label'); const r = el('input'); r.type = 'radio'; r.name = 'tld'; r.value = t; r.checked = i === 0;
+    r.addEventListener('change', () => {
+      const raw = clean($('domain').value); const dot = raw.indexOf('.');
+      if (dot >= 0) $('domain').value = raw.slice(0, dot) + '.' + t;   // swap the typed extension
+      queueCheck();
+    });
+    l.appendChild(r); l.appendChild(el('span', '', '.' + t)); box.appendChild(l);
+  });
+}
+// Keeps the extension picker in step with an extension typed in the box.
+function syncTld(p) {
+  if (!p.typedTld || !tldList().includes(p.tld)) return;
+  document.querySelectorAll('input[name="tld"]').forEach(r => { r.checked = r.value === p.tld; });
+}
 async function start() {
   try {
     const res = await fetch('/prices.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     data = await res.json();
-    const live = data.registrars.filter(r => r.live).length;
-    $('fine').textContent = 'Standard .com prices in US dollars, last checked ' + when(data.updated) + '. ' + live + ' of ' +
-      data.registrars.length + ' registrars update automatically and the rest are checked by hand. Totals use the first-year price for year one and the renewal price after that, or the registrar\'s own multi-year price when that is lower. Promo prices are left out unless you switch them on. Confirm the price at checkout.' +
-      (data.ratingsChecked ? ' Trustpilot scores were read from each registrar\'s Trustpilot page on ' + when(data.ratingsChecked + 'T12:00:00Z') + '.' : '');
+    buildTldPicker();
   } catch (e) {
     loadFailed = true;
     $('note').textContent = 'Prices could not be loaded. Reload the page to try again.';
