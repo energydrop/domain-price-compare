@@ -228,3 +228,5 @@ article .btn{margin-top:20px}
 @media (max-width:640px){
   #tlds{display:grid;grid-template-columns:repeat(6,1fr)}
 }
+
+.avail:not(:empty){margin-bottom:14px}
