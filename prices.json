@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T17:15:53.098Z",
+  "updated": "2026-12-30T17:35:03.815Z",
   "build": 15,
   "tld": "com",
   "ratingsChecked": "2026-12-29",
@@ -1064,6 +1064,13 @@
           "note": "sale price",
           "live": false,
           "checked": "2026-12-30"
+        },
+        {
+          "name": "Porkbun",
+          "first": 165.4,
+          "renew": 165.4,
+          "live": true,
+          "checked": "2026-12-30"
         }
       ]
     }
@@ -1076,6 +1083,7 @@
     "app": "https://pubapi.registry.google/rdap/",
     "dev": "https://pubapi.registry.google/rdap/",
     "xyz": "https://rdap.centralnic.com/xyz/",
+    "ai": "https://rdap.identitydigital.services/rdap/",
     "info": "https://rdap.identitydigital.services/rdap/"
   }
 }
