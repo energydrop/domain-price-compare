@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T23:59:42.284Z",
+  "updated": "2026-12-30T00:07:22.402Z",
   "tld": "com",
   "registrars": [
     {
@@ -97,8 +97,8 @@
       "trustpilot": 4.8,
       "reviews": "24K",
       "affiliate": "",
-      "live": false,
-      "checked": "2026-12-29"
+      "live": true,
+      "checked": "2026-12-30"
     },
     {
       "name": "Name.com",
