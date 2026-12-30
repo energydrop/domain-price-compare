@@ -181,9 +181,9 @@ function draw() {
     if (c.prepaid) tot.appendChild(el('span', 'sub', 'paying ' + n + ' years up front'));
     const a = el('a');
     a.target = '_blank'; a.rel = 'noopener sponsored';
-    if (x.affiliate) { a.className = 'go'; a.href = x.affiliate.replace('{domain}', encodeURIComponent(d)); a.textContent = 'Check at ' + x.name; }
-    else if (x.deep && d) { a.className = 'go'; a.href = x.url + encodeURIComponent(d); a.textContent = 'Check at ' + x.name; }
-    else { a.className = 'go' + (x.deep ? '' : ' home'); a.href = x.url; a.textContent = 'Visit ' + x.name; }
+    if (x.affiliate) { a.className = 'go'; a.href = x.affiliate.replace('{domain}', encodeURIComponent(d)); a.textContent = 'Check price'; a.setAttribute('aria-label', 'Check price at ' + x.name); }
+    else if (x.deep && d) { a.className = 'go'; a.href = x.url + encodeURIComponent(d); a.textContent = 'Check price'; a.setAttribute('aria-label', 'Check price at ' + x.name); }
+    else { a.className = 'go' + (x.deep ? '' : ' home'); a.href = x.url; a.textContent = 'Visit site'; a.setAttribute('aria-label', 'Visit ' + x.name); }
     const act = el('td', 'act'); act.appendChild(a); tr.appendChild(act);
     tb.appendChild(tr);
   });
