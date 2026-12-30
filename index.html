@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://dotpricecheck.com/">
 <meta name="theme-color" content="#07140e">
 <link rel="icon" href="/icon.svg">
-<link rel="stylesheet" href="/style.css?v=13">
+<link rel="stylesheet" href="/style.css?v=16">
 </head>
 <body>
 <div class="head-rule"><header class="site-head"><a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30">DotPriceCheck</a><nav><a href="/#compare">Compare</a><a href="/guides/">Guides</a><a href="/about.html">About</a></nav></header></div>
@@ -53,10 +53,10 @@
       </fieldset>
     </div>
     <fieldset class="filters">
-      <legend>Options</legend>
-      <label><input type="checkbox" id="f-promo"> Use promo codes and new-customer offers</label>
-      <label><input type="checkbox" id="f-flat"> Only registrars with the same price every year</label>
-      <label><input type="checkbox" id="f-rated"> Only rated 4.5 or higher on Trustpilot</label>
+      <legend>Filters</legend>
+      <label class="chip"><input type="checkbox" id="f-promo"><span>Include promo codes and new-customer offers</span></label>
+      <label class="chip"><input type="checkbox" id="f-flat"><span>Same price every year</span></label>
+      <label class="chip"><input type="checkbox" id="f-rated"><span>Rated 4.5+ on Trustpilot</span></label>
     </fieldset>
     <div class="blocked" id="blocked" hidden><h3 id="blocked-title"></h3><p id="blocked-text"></p></div>
     <div id="results">
@@ -133,6 +133,6 @@
   </div>
   <div class="legal"><p>DotPriceCheck is independent and is not owned by or affiliated with any registrar. Registrar names belong to their owners. Some links are affiliate links; the table is always sorted by price.</p></div>
 </div></footer>
-<script src="/tool.js?v=7"></script>
+<script src="/tool.js?v=10"></script>
 </body>
 </html>

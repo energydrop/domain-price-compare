@@ -149,11 +149,13 @@ function draw() {
     tr.appendChild(el('td', 'rank', String(i + 1)));
     const who = el('td', 'who');
     who.appendChild(el('b', '', x.name));
+    if (i === 0 && rows.length > 1) who.appendChild(el('span', 'tag', key === 'first' ? 'Lowest first year' : key === 'renew' ? 'Lowest renewal' : 'Lowest total'));
     if (x.trustpilot) {
-      const label = x.trustpilot.toFixed(1) + ' on Trustpilot' + (x.reviews ? ', ' + x.reviews + ' reviews' : '');
       const sub = el('span', 'sub');
-      if (x.tp) { const l = el('a', '', label); l.href = x.tp; l.target = '_blank'; l.rel = 'noopener nofollow'; sub.appendChild(l); }
-      else sub.textContent = label;
+      const holder = x.tp ? el('a') : sub;
+      if (x.tp) { holder.href = x.tp; holder.target = '_blank'; holder.rel = 'noopener nofollow'; sub.appendChild(holder); }
+      holder.appendChild(document.createTextNode(x.trustpilot.toFixed(1) + ' on Trustpilot'));
+      if (x.reviews) holder.appendChild(el('span', 'rev', ', ' + x.reviews + ' reviews'));
       who.appendChild(sub);
     }
     tr.appendChild(who);
@@ -178,7 +180,7 @@ function draw() {
     price(tr, x.renew, key === 'renew');
     const c = cost(x, n);
     const tot = price(tr, c.amount, key === 'total');
-    if (c.prepaid) tot.appendChild(el('span', 'sub', 'paying ' + n + ' years up front'));
+    if (c.prepaid) tot.appendChild(el('span', 'sub', n + ' years paid up front'));
     const a = el('a');
     a.target = '_blank'; a.rel = 'noopener sponsored';
     if (x.affiliate) { a.className = 'go'; a.href = x.affiliate.replace('{domain}', encodeURIComponent(d)); a.textContent = 'Check price'; a.setAttribute('aria-label', 'Check price at ' + x.name); }
