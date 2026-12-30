@@ -14,23 +14,30 @@
 <meta property="og:image" content="https://dotpricecheck.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DotPriceCheck", "url": "https://dotpricecheck.com/"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is DotPriceCheck free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The website and the browser extension are free, with no account needed."}}, {"@type": "Question", "name": "Does it check whether a domain is available?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. As you type, the page looks the name up in that extension's public registry and tells you if it is already registered. A name shown as available can still be premium-priced or reserved, so the registrar's checkout has the final word."}}, {"@type": "Question", "name": "How current are the prices?", "acceptedAnswer": {"@type": "Answer", "text": "The price list is rebuilt several times a day. Some prices are read automatically from a registrar's public feed. The others are checked by hand, and the note under the table shows the date. Always confirm at checkout."}}, {"@type": "Question", "name": "Why do you only list some registrars?", "acceptedAnswer": {"@type": "Answer", "text": "We list up to ten registrars, and only those rated 4.0 or higher on Trustpilot when we checked."}}, {"@type": "Question", "name": "Does a registrar pay to rank higher?", "acceptedAnswer": {"@type": "Answer", "text": "No. The table is sorted only by price. Some links are affiliate links, which may earn us a commission at no extra cost to you, but that never changes the order."}}, {"@type": "Question", "name": "Why does the 3-year total matter?", "acceptedAnswer": {"@type": "Answer", "text": "Because many registrars discount the first year and charge about double at renewal. The cheapest first year is often not the cheapest over time."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is DotPriceCheck free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The website and the browser extension are free, with no account needed."}}, {"@type": "Question", "name": "Does it check whether a domain is available?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. As you type, the page looks the name up in that extension's public registry and tells you if it is already registered. A name shown as available can still be premium-priced or reserved, so the registrar's checkout has the final word."}}, {"@type": "Question", "name": "How current are the prices?", "acceptedAnswer": {"@type": "Answer", "text": "The price list is rebuilt several times a day. Some prices are read automatically from a registrar's public feed. The others are checked by hand, and the note under the table shows the date. Always confirm at checkout."}}, {"@type": "Question", "name": "Why do you only list some registrars?", "acceptedAnswer": {"@type": "Answer", "text": "We only list registrars rated 4.0 or higher on Trustpilot when we checked, and only for extensions where we could read the price on their own site. Some cheap registrars, such as Sav and Cloudflare, are missing because they score well below that."}}, {"@type": "Question", "name": "Does a registrar pay to rank higher?", "acceptedAnswer": {"@type": "Answer", "text": "No. The table is sorted only by price. Some links are affiliate links, which may earn us a commission at no extra cost to you, but that never changes the order."}}, {"@type": "Question", "name": "Why does the 3-year total matter?", "acceptedAnswer": {"@type": "Answer", "text": "Because many registrars discount the first year and charge about double at renewal. The cheapest first year is often not the cheapest over time."}}]}</script>
 <link rel="canonical" href="https://dotpricecheck.com/">
 <meta name="theme-color" content="#07140e">
 <link rel="icon" href="/icon.svg">
 <link rel="preload" href="/fonts/dmsans-2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/sourcesans3-2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=22">
+<link rel="stylesheet" href="/style.css?v=23">
 </head>
 <body>
 <div class="head-rule"><header class="site-head"><a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30">DotPriceCheck</a><nav><a href="/#compare">Compare</a><a href="/guides/">Guides</a><a href="/about">About</a></nav></header></div>
 <main>
   <h1>Same domain. <span class="hl">Different price everywhere.</span></h1>
-  <p class="lead">Compare what well-rated registrars charge for the same name, across eleven popular extensions, from .com and .net to .io, .ai and .dev: the first year, every year after, and the total for as long as you plan to keep it.</p>
+  <p class="lead">Compare what well-rated registrars charge for the same name, fees included: the first year, every year after, and the total for as long as you keep it. Already own a name? See what moving it would save.</p>
 
   <section class="sheet" id="compare" aria-label="Price comparison">
+    <fieldset class="pick mode">
+      <legend>What do you want to do?</legend>
+      <div class="seg">
+        <label><input type="radio" name="mode" value="buy" checked><span>Buy a new name</span></label>
+        <label><input type="radio" name="mode" value="own"><span>Move a name I own</span></label>
+      </div>
+    </fieldset>
     <div class="ask">
-      <label for="domain">Domain name you want</label>
+      <label for="domain">Domain name</label>
       <input id="domain" type="text" placeholder="yourshop.com or yourshop.io" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="avail">
       <p id="avail" class="avail" role="status"></p>
     </div>
@@ -66,9 +73,9 @@
       <label class="chip"><input type="checkbox" id="f-flat"><span>Same price every year</span></label>
       <label class="chip"><input type="checkbox" id="f-rated"><span>Rated 4.5+ on Trustpilot</span></label>
     </fieldset>
-    <div class="blocked" id="blocked" hidden><h3 id="blocked-title"></h3><p id="blocked-text"></p></div>
+    <div class="blocked" id="blocked" hidden><h3 id="blocked-title"></h3><p id="blocked-text"></p><button type="button" class="btn small" id="own-it" hidden>It is mine, compare moving it</button></div>
     <div id="results">
-    <p class="count"><span id="count" role="status"></span> <button type="button" id="reset" hidden>Clear filters</button></p>
+    <p class="count"><span id="count" role="status"></span> <button type="button" class="mini" id="reset" hidden>Clear filters</button> <button type="button" class="mini" id="share" hidden>Copy link to this result</button></p>
     <p id="note" role="status"></p>
     <p class="fine" id="aff" hidden>Some buttons are affiliate links: we may earn a commission if you buy, at no extra cost to you. The order is always by price.</p>
     <div class="wrap"><table>
@@ -78,11 +85,15 @@
     <p class="fine" id="fine"></p>
     <p class="verdict" id="verdict"></p>
     </div>
+    <div id="every-wrap" hidden>
+      <button type="button" class="btn ghost" id="every-go"></button>
+      <div id="every" role="group" aria-label="The same name in every extension"></div>
+    </div>
   </section>
 
   <ul class="facts">
     <li><h3>Sorted by price, nothing else</h3><p>No registrar can pay to move up. Companies that pay us nothing sit in the same table as those that do.</p></li>
-    <li><h3>Only registrars people rate well</h3><p>Every company listed scored 4.0 or higher on Trustpilot when we checked.</p></li>
+    <li><h3>Only registrars people rate well</h3><p>Every company listed scored 4.0 or higher on Trustpilot when we checked. Cheap ones that score badly are left out.</p></li>
     <li><h3>Nothing you type comes to us</h3><p>The comparison runs in your browser. To see if a name is taken, your browser asks that extension's public registry lookup directly, or a public DNS service where the registry has none. The site has no trackers.</p></li>
   </ul>
 
@@ -116,7 +127,9 @@
   <details class="faq"><summary>Is DotPriceCheck free?</summary><p>Yes. The website and the browser extension are free, with no account needed.</p></details>
   <details class="faq"><summary>Does it check whether a domain is available?</summary><p>Yes. As you type, the page looks the name up in that extension's public registry and tells you if it is already registered. A name shown as available can still be premium-priced or reserved, so the registrar's checkout has the final word.</p></details>
   <details class="faq"><summary>How current are the prices?</summary><p>The price list is rebuilt several times a day. Some prices are read automatically from a registrar's public feed. The others are checked by hand, and the note under the table shows the date. Always confirm at checkout.</p></details>
-  <details class="faq"><summary>Why do you only list some registrars?</summary><p>We list up to ten registrars, and only those rated 4.0 or higher on Trustpilot when we checked.</p></details>
+  <details class="faq"><summary>Why do you only list some registrars?</summary><p>We only list registrars rated 4.0 or higher on Trustpilot when we checked, and only for extensions where we could read the price on their own site. Some cheap registrars, such as Sav and Cloudflare, are missing because they score well below that.</p></details>
+  <details class="faq"><summary>Are fees included?</summary><p>Yes. ICANN charges $0.20 a year for .com and most other general extensions. Some registrars leave it out of the price they show and add it at checkout. We add it for them, so the prices can be compared fairly. Sales tax is not included.</p></details>
+  <details class="faq"><summary>Can I see what it costs to move a domain I already own?</summary><p>Yes. Choose "Move a name I own" and type it. The page looks up where it is registered and when it runs out, then compares staying there with moving to each registrar.</p></details>
   <details class="faq"><summary>Does a registrar pay to rank higher?</summary><p>No. The table is sorted only by price. Some links are affiliate links, which may earn us a commission at no extra cost to you, but that never changes the order.</p></details>
   <details class="faq"><summary>Why does the 3-year total matter?</summary><p>Because many registrars discount the first year and charge about double at renewal. The cheapest first year is often not the cheapest over time.</p></details>
 
@@ -142,6 +155,6 @@
   </div>
   <div class="legal"><p>DotPriceCheck is independent and is not owned by or affiliated with any registrar. Registrar names belong to their owners. Some links are affiliate links; the table is always sorted by price.</p></div>
 </div></footer>
-<script src="/tool.js?v=16"></script>
+<script src="/tool.js?v=17"></script>
 </body>
 </html>

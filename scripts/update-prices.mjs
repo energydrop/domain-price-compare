@@ -1,7 +1,7 @@
 // Builds prices.json for the website and the browser extension.
 // Run by GitHub Actions on a schedule (.github/workflows/prices.yml).
 import { writeFileSync } from "node:fs";
-import { BUILD, CHECKED, RATINGS_CHECKED, REGISTRARS, TLDS, BLOCKS, RDAP } from "./data.mjs";
+import { BUILD, CHECKED, RATINGS_CHECKED, REGISTRARS, TLDS, BLOCKS, RDAP, FEE, FEE_TLDS, FEE_ADDED, TRANSFERS, MOVE_URLS } from "./data.mjs";
 
 const now = new Date().toISOString();
 const today = now.slice(0, 10);
@@ -19,12 +19,29 @@ try {
 function porkbunPrice(tld) {
   const p = porkbun?.[tld];
   const first = Number(p?.registration), renew = Number(p?.renewal);
-  return first > 0 && renew > 0 ? { first, renew } : null;
+  const transfer = Number(p?.transfer);
+  return first > 0 && renew > 0 ? { first, renew, ...(transfer > 0 ? { transfer } : {}) } : null;
+}
+const cents = (x) => Math.round(x * 100) / 100;
+// Adds the transfer price, and the ICANN fee where the registrar charges it on top, so
+// every figure in the feed is what the checkout asks for.
+function finish(row, tld) {
+  const r = { ...row };
+  const t = TRANSFERS[r.name]?.[tld];
+  if (t) r.transfer = t;
+  if (FEE_TLDS.includes(tld) && FEE_ADDED.includes(r.name)) {
+    for (const k of ["first", "renew", "transfer"]) if (r[k]) r[k] = cents(r[k] + FEE);
+    if (r.promo) r.promo = { ...r.promo, price: cents(r.promo.price + FEE) };
+    if (r.prepaid) r.prepaid = Object.fromEntries(Object.entries(r.prepaid).map(([n, v]) => [n, cents(v + FEE * Number(n))]));
+    r.fee = FEE;
+  }
+  return r;
 }
 
 // .com keeps its own list, which also carries each registrar's link and rating.
 const registrars = REGISTRARS.map((r) => {
-  const row = { ...r, live: false, checked: CHECKED };
+  const row = { ...finish(r, "com"), live: false, checked: CHECKED };
+  if (MOVE_URLS[r.name]) row.move = MOVE_URLS[r.name];
   if (r.name === "Porkbun") {
     const p = porkbunPrice("com");
     if (p) Object.assign(row, p, { live: true, checked: today });
@@ -34,7 +51,7 @@ const registrars = REGISTRARS.map((r) => {
 
 const tlds = {};
 for (const [tld, rows] of Object.entries(TLDS)) {
-  tlds[tld] = rows.filter((r) => r.name !== "Porkbun").map((r) => ({ ...r, live: false, checked: CHECKED }));
+  tlds[tld] = rows.filter((r) => r.name !== "Porkbun").map((r) => ({ ...finish(r, tld), live: false, checked: CHECKED }));
   const p = porkbunPrice(tld);
   if (p) tlds[tld].push({ name: "Porkbun", ...p, live: true, checked: today });
 }
@@ -43,7 +60,7 @@ for (const [tld, rows] of Object.entries(TLDS)) {
 // the yearly price times the block length.
 const blocks = {};
 for (const [tld, b] of Object.entries(BLOCKS)) {
-  const rows = b.rows.map((r) => ({ ...r, live: false, checked: b.checked }));
+  const rows = b.rows.map((r) => ({ ...finish(r, tld), live: false, checked: b.checked }));
   const p = porkbunPrice(tld);
   if (p) {
     console.log("Porkbun ." + tld + " as listed:", p.first, p.renew);

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-30T18:39:05.730Z",
-  "build": 16,
+  "updated": "2026-12-30T21:18:54.856Z",
+  "build": 17,
   "tld": "com",
   "ratingsChecked": "2026-12-29",
   "registrars": [
@@ -21,13 +21,15 @@
         "code": "",
         "who": "new customers"
       },
+      "transfer": 9.5,
       "live": false,
-      "checked": "2026-12-29"
+      "checked": "2026-12-30",
+      "move": "https://www.ionos.com/domains/domain-transfer"
     },
     {
       "name": "Spaceship",
-      "first": 9.48,
-      "renew": 10.68,
+      "first": 9.68,
+      "renew": 10.88,
       "code": "",
       "note": "",
       "url": "https://www.spaceship.com/domain-search/?query=",
@@ -37,17 +39,19 @@
       "affiliate": "",
       "tp": "https://www.trustpilot.com/review/spaceship.com",
       "promo": {
-        "price": 3.8,
+        "price": 4,
         "code": "COM67",
         "who": ""
       },
+      "transfer": 10.38,
+      "fee": 0.2,
       "live": false,
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "name": "Namecheap",
-      "first": 12.08,
-      "renew": 19.98,
+      "first": 12.28,
+      "renew": 20.18,
       "code": "",
       "note": "sale price",
       "url": "https://www.namecheap.com/domains/registration/results/?domain=",
@@ -57,22 +61,24 @@
       "affiliate": "",
       "tp": "https://www.trustpilot.com/review/www.namecheap.com",
       "promo": {
-        "price": 6.48,
+        "price": 6.68,
         "code": "NEWCOM648",
         "who": "new customers"
       },
       "prepaid": {
-        "2": 28.06,
-        "3": 44.04,
-        "5": 76
+        "2": 28.46,
+        "3": 44.64,
+        "5": 77
       },
+      "transfer": 12.48,
+      "fee": 0.2,
       "live": false,
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "name": "Hostinger",
-      "first": 9.99,
-      "renew": 19.99,
+      "first": 10.19,
+      "renew": 20.19,
       "code": "",
       "note": "sale price",
       "url": "https://www.hostinger.com/",
@@ -82,13 +88,16 @@
       "affiliate": "",
       "tp": "https://www.trustpilot.com/review/www.hostinger.com",
       "prepaid": {
-        "2": 22.98,
-        "3": 39.99,
-        "5": 79.97,
-        "10": 179.92
+        "2": 23.38,
+        "3": 40.59,
+        "5": 80.97,
+        "10": 181.92
       },
+      "transfer": 10.19,
+      "fee": 0.2,
       "live": false,
-      "checked": "2026-12-29"
+      "checked": "2026-12-30",
+      "move": "https://www.hostinger.com/transfer-domain"
     },
     {
       "name": "DreamHost",
@@ -102,8 +111,10 @@
       "reviews": "8.4K",
       "affiliate": "",
       "tp": "https://www.trustpilot.com/review/www.dreamhost.com",
+      "transfer": 10.99,
       "live": false,
-      "checked": "2026-12-29"
+      "checked": "2026-12-30",
+      "move": "https://www.dreamhost.com/domains/transfer-domains-to-dreamhost"
     },
     {
       "name": "Dynadot",
@@ -117,8 +128,9 @@
       "reviews": "5.6K",
       "affiliate": "",
       "tp": "https://www.trustpilot.com/review/www.dynadot.com",
+      "transfer": 11.62,
       "live": false,
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "name": "Porkbun",
@@ -133,12 +145,13 @@
       "affiliate": "",
       "tp": "https://www.trustpilot.com/review/porkbun.com",
       "live": true,
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "transfer": 11.81
     },
     {
       "name": "Name.com",
-      "first": 13.99,
-      "renew": 21.99,
+      "first": 14.19,
+      "renew": 22.19,
       "code": "",
       "note": "sale price",
       "url": "https://www.name.com/domain/search/",
@@ -147,8 +160,10 @@
       "reviews": "6.6K",
       "affiliate": "",
       "tp": "https://www.trustpilot.com/review/name.com",
+      "transfer": 22.19,
+      "fee": 0.2,
       "live": false,
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "name": "NameSilo",
@@ -162,13 +177,15 @@
       "reviews": "3.1K",
       "affiliate": "https://www.namesilo.com/domain/search-domains?query={domain}&rid=0b85b76cg",
       "tp": "https://www.trustpilot.com/review/www.namesilo.com",
+      "transfer": 11.5,
       "live": false,
-      "checked": "2026-12-29"
+      "checked": "2026-12-30",
+      "move": "https://www.namesilo.com/domain/transfer-domains?rid=0b85b76cg"
     },
     {
       "name": "GoDaddy",
-      "first": 22.99,
-      "renew": 22.99,
+      "first": 23.19,
+      "renew": 23.19,
       "code": "",
       "note": "",
       "url": "https://www.godaddy.com/domainsearch/find?domainToCheck=",
@@ -178,74 +195,182 @@
       "affiliate": "",
       "tp": "https://www.trustpilot.com/review/www.godaddy.com",
       "prepaid": {
-        "3": 45.99
+        "3": 46.59
       },
+      "fee": 0.2,
       "live": false,
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
+    },
+    {
+      "name": "Regery",
+      "first": 11.89,
+      "renew": 11.99,
+      "code": "",
+      "note": "",
+      "url": "https://regery.com/",
+      "deep": false,
+      "trustpilot": 4.5,
+      "reviews": "251",
+      "affiliate": "",
+      "tp": "https://www.trustpilot.com/review/regery.com",
+      "transfer": 11.89,
+      "live": false,
+      "checked": "2026-12-30"
+    },
+    {
+      "name": "Gandi",
+      "first": 11.71,
+      "renew": 38.38,
+      "code": "",
+      "note": "",
+      "url": "https://www.gandi.net/",
+      "deep": false,
+      "trustpilot": 4.6,
+      "reviews": "4.1K",
+      "affiliate": "",
+      "tp": "https://www.trustpilot.com/review/www.gandi.net",
+      "transfer": 11.71,
+      "live": false,
+      "checked": "2026-12-30"
+    },
+    {
+      "name": "Netim",
+      "first": 19,
+      "renew": 19,
+      "code": "",
+      "note": "",
+      "url": "https://www.netim.com/",
+      "deep": false,
+      "trustpilot": 4.6,
+      "reviews": "2.8K",
+      "affiliate": "",
+      "tp": "https://www.trustpilot.com/review/www.netim.com",
+      "transfer": 13.5,
+      "live": false,
+      "checked": "2026-12-30"
+    },
+    {
+      "name": "Bluehost",
+      "first": 13.19,
+      "renew": 27.68,
+      "code": "",
+      "note": "privacy costs extra",
+      "url": "https://www.bluehost.com/domains",
+      "deep": false,
+      "trustpilot": 4.4,
+      "reviews": "33K",
+      "affiliate": "",
+      "tp": "https://www.trustpilot.com/review/www.bluehost.com",
+      "fee": 0.2,
+      "live": false,
+      "checked": "2026-12-30"
     }
   ],
   "tlds": {
     "net": [
       {
-        "name": "Spaceship",
-        "first": 11.2,
-        "renew": 11.2,
+        "name": "Regery",
+        "first": 12.99,
+        "renew": 12.99,
+        "transfer": 12.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Gandi",
+        "first": 12.99,
+        "renew": 39.98,
+        "note": "sale price",
+        "transfer": 15.74,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Netim",
+        "first": 21.5,
+        "renew": 21.5,
+        "transfer": 13.5,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Bluehost",
+        "first": 19.19,
+        "renew": 24.08,
+        "note": "privacy costs extra",
+        "fee": 0.2,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Spaceship",
+        "first": 11.4,
+        "renew": 11.4,
+        "transfer": 11.4,
+        "fee": 0.2,
+        "live": false,
+        "checked": "2026-12-30"
       },
       {
         "name": "Dynadot",
         "first": 12.52,
         "renew": 12.52,
+        "transfer": 12.52,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Name.com",
-        "first": 16.49,
-        "renew": 23.99,
+        "first": 16.69,
+        "renew": 24.19,
         "note": "sale price",
+        "transfer": 16.69,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "NameSilo",
         "first": 15.95,
         "renew": 15.95,
+        "transfer": 11.35,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Namecheap",
-        "first": 12.48,
-        "renew": 18.58,
+        "first": 12.68,
+        "renew": 18.78,
         "note": "sale price",
         "prepaid": {
-          "2": 27.46,
-          "3": 42.44,
-          "5": 72.4
+          "2": 27.86,
+          "3": 43.04,
+          "5": 73.4
         },
+        "transfer": 13.18,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Hostinger",
-        "first": 14.99,
-        "renew": 17.99,
+        "first": 15.19,
+        "renew": 18.19,
         "note": "sale price",
         "promo": {
-          "price": 11.69,
+          "price": 11.89,
           "code": "",
           "who": "new customers"
         },
         "prepaid": {
-          "2": 29.98,
-          "3": 47.97,
-          "5": 86.95,
-          "10": 176.9
+          "2": 30.38,
+          "3": 48.57,
+          "5": 87.95,
+          "10": 178.9
         },
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "IONOS",
@@ -256,99 +381,140 @@
           "code": "",
           "who": "new customers"
         },
+        "transfer": 18,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "DreamHost",
         "first": 4.99,
         "renew": 19.99,
         "note": "sale price",
+        "transfer": 13.95,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "GoDaddy",
-        "first": 24.99,
-        "renew": 24.99,
+        "first": 25.19,
+        "renew": 25.19,
         "prepaid": {
-          "3": 49.99
+          "3": 50.59
         },
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Porkbun",
         "first": 12.52,
         "renew": 12.52,
+        "transfer": 12.52,
         "live": true,
         "checked": "2026-12-30"
       }
     ],
     "org": [
       {
-        "name": "Spaceship",
-        "first": 6.65,
-        "renew": 11.39,
+        "name": "Regery",
+        "first": 8.99,
+        "renew": 12.69,
         "note": "sale price",
+        "transfer": 12.69,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Netim",
+        "first": 10.5,
+        "renew": 21.5,
+        "note": "sale price",
+        "transfer": 14,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Bluehost",
+        "first": 15.19,
+        "renew": 22.88,
+        "note": "privacy costs extra",
+        "fee": 0.2,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Spaceship",
+        "first": 6.85,
+        "renew": 11.59,
+        "note": "sale price",
+        "transfer": 11.29,
+        "fee": 0.2,
+        "live": false,
+        "checked": "2026-12-30"
       },
       {
         "name": "Dynadot",
         "first": 7.99,
         "renew": 11.64,
         "note": "sale price",
+        "transfer": 11.64,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Name.com",
-        "first": 9.99,
-        "renew": 19.99,
+        "first": 10.19,
+        "renew": 20.19,
         "note": "sale price",
+        "transfer": 20.19,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "NameSilo",
         "first": 10.79,
         "renew": 14.99,
         "note": "sale price",
+        "transfer": 11.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Namecheap",
-        "first": 8.48,
-        "renew": 18.98,
+        "first": 8.68,
+        "renew": 19.18,
         "note": "sale price",
         "prepaid": {
-          "2": 22.96,
-          "3": 37.44,
-          "5": 66.4
+          "2": 23.36,
+          "3": 38.04,
+          "5": 67.4
         },
+        "transfer": 12.48,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Hostinger",
-        "first": 8.99,
-        "renew": 17.99,
+        "first": 9.19,
+        "renew": 18.19,
         "note": "sale price",
         "promo": {
-          "price": 7.99,
+          "price": 8.19,
           "code": "",
           "who": "new customers"
         },
         "prepaid": {
-          "2": 26.98,
-          "3": 44.97,
-          "5": 80.95,
-          "10": 170.9
+          "2": 27.38,
+          "3": 45.57,
+          "5": 81.95,
+          "10": 172.9
         },
+        "transfer": 13.19,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "IONOS",
@@ -360,65 +526,108 @@
           "code": "",
           "who": "new customers"
         },
+        "transfer": 17,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "DreamHost",
         "first": 13.99,
         "renew": 21.99,
         "note": "sale price",
+        "transfer": 15.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "GoDaddy",
-        "first": 9.99,
-        "renew": 23.99,
+        "first": 10.19,
+        "renew": 24.19,
         "note": "sale price",
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Porkbun",
         "first": 7.98,
         "renew": 11.84,
+        "transfer": 11.84,
         "live": true,
         "checked": "2026-12-30"
       }
     ],
     "co": [
       {
+        "name": "Regery",
+        "first": 16.99,
+        "renew": 32.99,
+        "note": "sale price",
+        "transfer": 32.99,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Gandi",
+        "first": 15.99,
+        "renew": 71.98,
+        "note": "sale price",
+        "transfer": 71.98,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Netim",
+        "first": 26.5,
+        "renew": 48,
+        "note": "sale price",
+        "transfer": 32.5,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Bluehost",
+        "first": 29.99,
+        "renew": 45.48,
+        "note": "privacy costs extra",
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
         "name": "Spaceship",
         "first": 15.53,
         "renew": 31.05,
         "note": "sale price",
+        "transfer": 31.05,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Dynadot",
         "first": 15.5,
         "renew": 31.2,
         "note": "sale price",
+        "transfer": 31.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Name.com",
         "first": 29.99,
         "renew": 44.99,
         "note": "sale price",
+        "transfer": 44.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "NameSilo",
         "first": 19.49,
         "renew": 38.99,
         "note": "sale price",
+        "transfer": 32.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Namecheap",
@@ -430,23 +639,26 @@
           "3": 96.94,
           "5": 173.9
         },
+        "transfer": 38.48,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "IONOS",
         "first": 36,
         "renew": 48,
         "note": "sale price",
+        "transfer": 48,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "DreamHost",
         "first": 34.99,
         "renew": 34.99,
+        "transfer": 34.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "GoDaddy",
@@ -456,48 +668,91 @@
           "3": 119.99
         },
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Porkbun",
         "first": 15.76,
         "renew": 31.2,
+        "transfer": 31.2,
         "live": true,
         "checked": "2026-12-30"
       }
     ],
     "io": [
       {
+        "name": "IONOS",
+        "first": 102,
+        "renew": 102,
+        "promo": {
+          "price": 56,
+          "code": "",
+          "who": "new customers"
+        },
+        "transfer": 82,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Regery",
+        "first": 28.99,
+        "renew": 52.99,
+        "note": "sale price",
+        "transfer": 52.99,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Netim",
+        "first": 71.5,
+        "renew": 71.5,
+        "transfer": 52.5,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Bluehost",
+        "first": 50.99,
+        "renew": 83.88,
+        "note": "privacy costs extra",
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
         "name": "Spaceship",
         "first": 31.98,
         "renew": 51.75,
         "note": "sale price",
+        "transfer": 51.75,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Dynadot",
         "first": 28.89,
         "renew": 53.5,
         "note": "sale price",
+        "transfer": 53.5,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Name.com",
         "first": 53.99,
-        "renew": 79.99,
+        "renew": 85.99,
         "note": "sale price",
+        "transfer": 79.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "NameSilo",
         "first": 37.49,
         "renew": 69.99,
         "note": "sale price",
+        "transfer": 53.49,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Namecheap",
@@ -509,8 +764,9 @@
           "3": 161.94,
           "5": 293.9
         },
+        "transfer": 65.98,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Hostinger",
@@ -528,16 +784,18 @@
           "5": 331.95,
           "10": 706.9
         },
+        "transfer": 54.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "DreamHost",
         "first": 34.99,
         "renew": 59.99,
         "note": "sale price",
+        "transfer": 59.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "GoDaddy",
@@ -547,80 +805,108 @@
           "3": 219.99
         },
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Porkbun",
         "first": 28.12,
         "renew": 51.8,
+        "transfer": 51.8,
         "live": true,
         "checked": "2026-12-30"
       }
     ],
     "xyz": [
       {
-        "name": "Spaceship",
-        "first": 1.86,
-        "renew": 13.77,
+        "name": "Regery",
+        "first": 2.99,
+        "renew": 15.69,
         "note": "sale price",
+        "transfer": 15.69,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Bluehost",
+        "first": 15.19,
+        "renew": 24.08,
+        "note": "privacy costs extra",
+        "fee": 0.2,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Spaceship",
+        "first": 2.06,
+        "renew": 13.97,
+        "note": "sale price",
+        "transfer": 13.97,
+        "fee": 0.2,
+        "live": false,
+        "checked": "2026-12-30"
       },
       {
         "name": "Dynadot",
         "first": 2.04,
         "renew": 14.45,
         "note": "sale price",
+        "transfer": 14.45,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Name.com",
-        "first": 1.99,
-        "renew": 20.99,
+        "first": 2.19,
+        "renew": 21.19,
         "note": "sale price",
+        "transfer": 21.19,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "NameSilo",
         "first": 2.79,
         "renew": 17.29,
         "note": "sale price",
+        "transfer": 14.75,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Namecheap",
-        "first": 2,
-        "renew": 21.48,
+        "first": 2.2,
+        "renew": 21.68,
         "note": "sale price",
         "prepaid": {
-          "2": 9.98,
-          "3": 31.46,
-          "5": 74.42
+          "2": 10.38,
+          "3": 32.06,
+          "5": 75.42
         },
+        "transfer": 17.78,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Hostinger",
-        "first": 1.99,
-        "renew": 19.99,
+        "first": 2.19,
+        "renew": 20.19,
         "note": "sale price",
         "promo": {
-          "price": 1.29,
+          "price": 1.49,
           "code": "",
           "who": "new customers"
         },
         "prepaid": {
-          "2": 21.98,
-          "3": 41.97,
-          "5": 81.95,
-          "10": 181.9
+          "2": 22.38,
+          "3": 42.57,
+          "5": 82.95,
+          "10": 183.9
         },
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "IONOS",
@@ -632,242 +918,349 @@
           "code": "",
           "who": "new customers"
         },
+        "transfer": 12.75,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "DreamHost",
         "first": 14.99,
         "renew": 14.99,
+        "transfer": 14.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "GoDaddy",
-        "first": 1.49,
-        "renew": 25.99,
+        "first": 1.69,
+        "renew": 26.19,
         "note": "sale price",
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Porkbun",
         "first": 2.04,
         "renew": 14.21,
+        "transfer": 14.21,
         "live": true,
         "checked": "2026-12-30"
       }
     ],
     "dev": [
       {
-        "name": "Spaceship",
-        "first": 8.28,
-        "renew": 12.42,
+        "name": "Regery",
+        "first": 9.99,
+        "renew": 13.69,
         "note": "sale price",
+        "transfer": 13.69,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Gandi",
+        "first": 9.99,
+        "renew": 39.98,
+        "note": "sale price",
+        "transfer": 16.39,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Spaceship",
+        "first": 8.48,
+        "renew": 12.62,
+        "note": "sale price",
+        "transfer": 12.62,
+        "fee": 0.2,
+        "live": false,
+        "checked": "2026-12-30"
       },
       {
         "name": "Dynadot",
         "first": 8,
         "renew": 12.5,
         "note": "sale price",
+        "transfer": 11.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Name.com",
-        "first": 14.99,
-        "renew": 22.99,
+        "first": 15.19,
+        "renew": 23.19,
         "note": "sale price",
+        "transfer": 20.19,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "NameSilo",
         "first": 10.99,
         "renew": 14.99,
         "note": "sale price",
+        "transfer": 13.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Namecheap",
-        "first": 10.98,
-        "renew": 20.98,
+        "first": 11.18,
+        "renew": 21.18,
         "note": "sale price",
         "prepaid": {
-          "2": 26.96,
-          "3": 42.94,
-          "5": 74.9
+          "2": 27.36,
+          "3": 43.54,
+          "5": 75.9
         },
+        "transfer": 16.18,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Hostinger",
-        "first": 9.99,
-        "renew": 18.99,
+        "first": 10.19,
+        "renew": 19.19,
         "note": "sale price",
         "promo": {
-          "price": 7.99,
+          "price": 8.19,
           "code": "",
           "who": "new customers"
         },
         "prepaid": {
-          "5": 85.95,
-          "10": 180.9
+          "5": 86.95,
+          "10": 182.9
         },
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "IONOS",
         "first": 12.5,
         "renew": 25,
         "note": "sale price",
+        "transfer": 21.25,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "DreamHost",
         "first": 13.99,
         "renew": 15.99,
         "note": "sale price",
+        "transfer": 15.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "GoDaddy",
-        "first": 15.99,
-        "renew": 23.99,
+        "first": 16.19,
+        "renew": 24.19,
         "note": "sale price",
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Porkbun",
         "first": 8.75,
         "renew": 12.87,
+        "transfer": 12.87,
         "live": true,
         "checked": "2026-12-30"
       }
     ],
     "app": [
       {
-        "name": "Spaceship",
-        "first": 8.28,
-        "renew": 14.49,
+        "name": "Regery",
+        "first": 9.99,
+        "renew": 15.69,
         "note": "sale price",
+        "transfer": 15.69,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Gandi",
+        "first": 9.99,
+        "renew": 47.98,
+        "note": "sale price",
+        "transfer": 19.73,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "DreamHost",
+        "first": 13.99,
+        "renew": 15.99,
+        "note": "sale price",
+        "transfer": 15.99,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Spaceship",
+        "first": 8.48,
+        "renew": 14.69,
+        "note": "sale price",
+        "transfer": 14.69,
+        "fee": 0.2,
+        "live": false,
+        "checked": "2026-12-30"
       },
       {
         "name": "Dynadot",
         "first": 8,
         "renew": 14.5,
         "note": "sale price",
+        "transfer": 13.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Name.com",
-        "first": 14.99,
-        "renew": 26.99,
+        "first": 15.19,
+        "renew": 27.19,
         "note": "sale price",
+        "transfer": 23.19,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "NameSilo",
         "first": 10.99,
         "renew": 16.99,
         "note": "sale price",
+        "transfer": 15.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Namecheap",
-        "first": 10.98,
-        "renew": 22.98,
+        "first": 11.18,
+        "renew": 23.18,
         "note": "sale price",
         "prepaid": {
-          "2": 28.96,
-          "3": 46.94,
-          "5": 82.9
+          "2": 29.36,
+          "3": 47.54,
+          "5": 83.9
         },
+        "transfer": 18.18,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "IONOS",
         "first": 12,
         "renew": 25,
         "note": "sale price",
+        "transfer": 21.25,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "GoDaddy",
-        "first": 15.99,
-        "renew": 27.99,
+        "first": 16.19,
+        "renew": 28.19,
         "note": "sale price",
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Porkbun",
         "first": 8.75,
         "renew": 14.93,
+        "transfer": 14.93,
         "live": true,
         "checked": "2026-12-30"
       }
     ],
     "info": [
       {
-        "name": "Spaceship",
-        "first": 3.11,
-        "renew": 21.74,
+        "name": "Regery",
+        "first": 3.99,
+        "renew": 22.99,
         "note": "sale price",
+        "transfer": 22.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Netim",
+        "first": 38,
+        "renew": 38,
+        "transfer": 24,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Bluehost",
+        "first": 22.19,
+        "renew": 27.68,
+        "note": "privacy costs extra",
+        "fee": 0.2,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Spaceship",
+        "first": 3.31,
+        "renew": 21.94,
+        "note": "sale price",
+        "transfer": 21.94,
+        "fee": 0.2,
+        "live": false,
+        "checked": "2026-12-30"
       },
       {
         "name": "Dynadot",
         "first": 3.5,
-        "renew": 25.36,
+        "renew": 22.69,
         "note": "sale price",
+        "transfer": 22.69,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Name.com",
-        "first": 5.99,
-        "renew": 39.99,
+        "first": 6.19,
+        "renew": 43.19,
         "note": "sale price",
+        "transfer": 40.19,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "NameSilo",
         "first": 5.25,
         "renew": 29.49,
         "note": "sale price",
+        "transfer": 22.49,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Namecheap",
-        "first": 3.98,
-        "renew": 35.98,
+        "first": 4.18,
+        "renew": 36.18,
         "note": "sale price",
         "prepaid": {
-          "2": 32.96,
-          "3": 61.94,
-          "5": 119.9
+          "2": 33.36,
+          "3": 62.54,
+          "5": 120.9
         },
+        "transfer": 27.18,
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "IONOS",
@@ -878,64 +1271,98 @@
           "code": "",
           "who": "new customers"
         },
+        "transfer": 34,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "DreamHost",
         "first": 21.99,
         "renew": 21.99,
+        "transfer": 21.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "GoDaddy",
-        "first": 5.99,
-        "renew": 41.99,
+        "first": 6.19,
+        "renew": 42.19,
         "note": "sale price",
+        "fee": 0.2,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Porkbun",
         "first": 3.6,
         "renew": 22.14,
+        "transfer": 22.14,
         "live": true,
         "checked": "2026-12-30"
       }
     ],
     "me": [
       {
+        "name": "Regery",
+        "first": 9.99,
+        "renew": 19.99,
+        "note": "sale price",
+        "transfer": 19.99,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Gandi",
+        "first": 7.99,
+        "renew": 55.98,
+        "note": "sale price",
+        "transfer": 24.36,
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "Bluehost",
+        "first": 17.99,
+        "renew": 21.48,
+        "note": "privacy costs extra",
+        "live": false,
+        "checked": "2026-12-30"
+      },
+      {
         "name": "Spaceship",
         "first": 8.7,
         "renew": 15.53,
         "note": "sale price",
+        "transfer": 15.53,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Dynadot",
         "first": 8.93,
         "renew": 16.37,
         "note": "sale price",
+        "transfer": 16.37,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Name.com",
         "first": 13.99,
         "renew": 27.99,
         "note": "sale price",
+        "transfer": 26.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "NameSilo",
         "first": 9.99,
         "renew": 19.99,
         "note": "sale price",
+        "transfer": 18.99,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Namecheap",
@@ -947,8 +1374,9 @@
           "3": 50.94,
           "5": 90.9
         },
+        "transfer": 17.98,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Hostinger",
@@ -967,7 +1395,7 @@
           "10": 187.9
         },
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "IONOS",
@@ -979,21 +1407,24 @@
           "code": "",
           "who": "new customers"
         },
+        "transfer": 21.25,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "DreamHost",
         "first": 2.99,
         "renew": 32.95,
         "note": "sale price",
+        "transfer": 32.95,
         "live": false,
-        "checked": "2026-12-29"
+        "checked": "2026-12-30"
       },
       {
         "name": "Porkbun",
         "first": 17.27,
         "renew": 17.27,
+        "transfer": 17.27,
         "live": true,
         "checked": "2026-12-30"
       }
@@ -1007,6 +1438,7 @@
           "name": "Spaceship",
           "first": 159.96,
           "renew": 159.96,
+          "transfer": 159.96,
           "live": false,
           "checked": "2026-12-30"
         },
@@ -1014,6 +1446,7 @@
           "name": "Dynadot",
           "first": 171.2,
           "renew": 171.2,
+          "transfer": 171.2,
           "live": false,
           "checked": "2026-12-30"
         },
@@ -1047,6 +1480,23 @@
           "name": "NameSilo",
           "first": 199.98,
           "renew": 199.98,
+          "transfer": 245,
+          "live": false,
+          "checked": "2026-12-30"
+        },
+        {
+          "name": "Regery",
+          "first": 169.98,
+          "renew": 169.98,
+          "transfer": 169.98,
+          "live": false,
+          "checked": "2026-12-30"
+        },
+        {
+          "name": "Bluehost",
+          "first": 199.98,
+          "renew": 279.98,
+          "note": "privacy costs extra",
           "live": false,
           "checked": "2026-12-30"
         },
@@ -1079,11 +1529,6 @@
     "com": "https://rdap.verisign.com/com/v1/",
     "net": "https://rdap.verisign.com/net/v1/",
     "org": "https://rdap.publicinterestregistry.org/rdap/",
-    "io": "https://rdap.identitydigital.services/rdap/",
-    "app": "https://pubapi.registry.google/rdap/",
-    "dev": "https://pubapi.registry.google/rdap/",
-    "xyz": "https://rdap.centralnic.com/xyz/",
-    "ai": "https://rdap.identitydigital.services/rdap/",
-    "info": "https://rdap.identitydigital.services/rdap/"
+    "io": "https://rdap.identitydigital.services/rdap/"
   }
 }

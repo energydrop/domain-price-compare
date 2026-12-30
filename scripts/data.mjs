@@ -6,8 +6,8 @@
 //   promo   - optional lower first-year price that needs a code or is for new customers
 //   prepaid - optional total when paying for that many years up front
 // Site version. Raise it, with BUILD in tool.js, whenever the pages change.
-export const BUILD = 16;
-export const CHECKED = '2026-12-29';
+export const BUILD = 17;
+export const CHECKED = '2026-12-30';
 export const RATINGS_CHECKED = '2026-12-29';
 export const REGISTRARS = [
   {
@@ -168,6 +168,22 @@ export const REGISTRARS = [
     "prepaid": {
       "3": 45.99
     }
+  },
+  {
+    "name": "Regery", "first": 11.89, "renew": 11.99, "code": "", "note": "", "url": "https://regery.com/", "deep": false,
+    "trustpilot": 4.5, "reviews": "251", "affiliate": "", "tp": "https://www.trustpilot.com/review/regery.com"
+  },
+  {
+    "name": "Gandi", "first": 11.71, "renew": 38.38, "code": "", "note": "", "url": "https://www.gandi.net/", "deep": false,
+    "trustpilot": 4.6, "reviews": "4.1K", "affiliate": "", "tp": "https://www.trustpilot.com/review/www.gandi.net"
+  },
+  {
+    "name": "Netim", "first": 19.0, "renew": 19.0, "code": "", "note": "", "url": "https://www.netim.com/", "deep": false,
+    "trustpilot": 4.6, "reviews": "2.8K", "affiliate": "", "tp": "https://www.trustpilot.com/review/www.netim.com"
+  },
+  {
+    "name": "Bluehost", "first": 12.99, "renew": 27.48, "code": "", "note": "privacy costs extra", "url": "https://www.bluehost.com/domains", "deep": false,
+    "trustpilot": 4.4, "reviews": "33K", "affiliate": "", "tp": "https://www.trustpilot.com/review/www.bluehost.com"
   }
 ];
 
@@ -176,6 +192,10 @@ export const REGISTRARS = [
 // extension only when its price was read from its own site.
 export const TLDS = {
  "net": [
+  {"name": "Regery", "first": 12.99, "renew": 12.99},
+  {"name": "Gandi", "first": 12.99, "renew": 39.98, "note": "sale price"},
+  {"name": "Netim", "first": 21.5, "renew": 21.5},
+  {"name": "Bluehost", "first": 18.99, "renew": 23.88, "note": "privacy costs extra"},
   {
    "name": "Spaceship",
    "first": 11.2,
@@ -251,6 +271,9 @@ export const TLDS = {
   }
  ],
  "org": [
+  {"name": "Regery", "first": 8.99, "renew": 12.69, "note": "sale price"},
+  {"name": "Netim", "first": 10.5, "renew": 21.5, "note": "sale price"},
+  {"name": "Bluehost", "first": 14.99, "renew": 22.68, "note": "privacy costs extra"},
   {
    "name": "Spaceship",
    "first": 6.65,
@@ -328,6 +351,10 @@ export const TLDS = {
   }
  ],
  "co": [
+  {"name": "Regery", "first": 16.99, "renew": 32.99, "note": "sale price"},
+  {"name": "Gandi", "first": 15.99, "renew": 71.98, "note": "sale price"},
+  {"name": "Netim", "first": 26.5, "renew": 48, "note": "sale price"},
+  {"name": "Bluehost", "first": 29.99, "renew": 45.48, "note": "privacy costs extra"},
   {
    "name": "Spaceship",
    "first": 15.53,
@@ -384,6 +411,10 @@ export const TLDS = {
   }
  ],
  "io": [
+  {"name": "IONOS", "first": 102, "renew": 102, "promo": {"price": 56, "code": "", "who": "new customers"}},
+  {"name": "Regery", "first": 28.99, "renew": 52.99, "note": "sale price"},
+  {"name": "Netim", "first": 71.5, "renew": 71.5},
+  {"name": "Bluehost", "first": 50.99, "renew": 83.88, "note": "privacy costs extra"},
   {
    "name": "Spaceship",
    "first": 31.98,
@@ -399,7 +430,7 @@ export const TLDS = {
   {
    "name": "Name.com",
    "first": 53.99,
-   "renew": 79.99,
+   "renew": 85.99,
    "note": "sale price"
   },
   {
@@ -452,6 +483,8 @@ export const TLDS = {
   }
  ],
  "xyz": [
+  {"name": "Regery", "first": 2.99, "renew": 15.69, "note": "sale price"},
+  {"name": "Bluehost", "first": 14.99, "renew": 23.88, "note": "privacy costs extra"},
   {
    "name": "Spaceship",
    "first": 1.86,
@@ -528,6 +561,8 @@ export const TLDS = {
   }
  ],
  "dev": [
+  {"name": "Regery", "first": 9.99, "renew": 13.69, "note": "sale price"},
+  {"name": "Gandi", "first": 9.99, "renew": 39.98, "note": "sale price"},
   {
    "name": "Spaceship",
    "first": 8.28,
@@ -598,6 +633,9 @@ export const TLDS = {
   }
  ],
  "app": [
+  {"name": "Regery", "first": 9.99, "renew": 15.69, "note": "sale price"},
+  {"name": "Gandi", "first": 9.99, "renew": 47.98, "note": "sale price"},
+  {"name": "DreamHost", "first": 13.99, "renew": 15.99, "note": "sale price"},
   {
    "name": "Spaceship",
    "first": 8.28,
@@ -647,6 +685,9 @@ export const TLDS = {
   }
  ],
  "info": [
+  {"name": "Regery", "first": 3.99, "renew": 22.99, "note": "sale price"},
+  {"name": "Netim", "first": 38, "renew": 38},
+  {"name": "Bluehost", "first": 21.99, "renew": 27.48, "note": "privacy costs extra"},
   {
    "name": "Spaceship",
    "first": 3.11,
@@ -656,13 +697,13 @@ export const TLDS = {
   {
    "name": "Dynadot",
    "first": 3.5,
-   "renew": 25.36,
+   "renew": 22.69,
    "note": "sale price"
   },
   {
    "name": "Name.com",
    "first": 5.99,
-   "renew": 39.99,
+   "renew": 42.99,
    "note": "sale price"
   },
   {
@@ -705,6 +746,9 @@ export const TLDS = {
   }
  ],
  "me": [
+  {"name": "Regery", "first": 9.99, "renew": 19.99, "note": "sale price"},
+  {"name": "Gandi", "first": 7.99, "renew": 55.98, "note": "sale price"},
+  {"name": "Bluehost", "first": 17.99, "renew": 21.48, "note": "privacy costs extra"},
   {
    "name": "Spaceship",
    "first": 8.7,
@@ -789,6 +833,8 @@ export const BLOCKS = {
   { "name": "Namecheap", "first": 179.96, "renew": 229.96, "prepaid": { "4": 359.92 } },
   { "name": "Hostinger", "first": 199.98, "renew": 219.98, "note": "sale price", "promo": { "price": 159.99, "code": "", "who": "new customers" }, "prepaid": { "10": 969.91 } },
   { "name": "NameSilo", "first": 199.98, "renew": 199.98 },
+  { "name": "Regery", "first": 169.98, "renew": 169.98 },
+  { "name": "Bluehost", "first": 199.98, "renew": 279.98, "note": "privacy costs extra" },
   { "name": "Name.com", "first": 199.98, "renew": 199.98 },
   { "name": "GoDaddy", "first": 209.98, "renew": 319.98, "note": "sale price" }
  ] }
@@ -801,4 +847,34 @@ export const RDAP = {
  "net": "https://rdap.verisign.com/net/v1/",
  "org": "https://rdap.publicinterestregistry.org/rdap/",
  "io": "https://rdap.identitydigital.services/rdap/"
+};
+
+// ICANN's yearly fee. These registrars list prices without it and add it at checkout, so
+// the update script adds it to every price they charge for a generic extension. Country
+// extensions (.co, .io, .me, .ai) carry no such fee. The other registrars include it.
+export const FEE = 0.20;
+export const FEE_TLDS = ['com', 'net', 'org', 'xyz', 'dev', 'app', 'info'];
+export const FEE_ADDED = ['Spaceship', 'Namecheap', 'Name.com', 'GoDaddy', 'Hostinger', 'Bluehost'];
+
+// Price to move a name in, as listed by each registrar (read 2026-12-30). A transfer adds
+// one year (two for .ai). Left out where a registrar states no price. Porkbun comes from its API.
+export const TRANSFERS = {
+  'Spaceship': { com: 10.18, net: 11.20, org: 11.09, co: 31.05, io: 51.75, xyz: 13.77, dev: 12.42, app: 14.49, info: 21.74, me: 15.53, ai: 159.96 },
+  'Dynadot':   { com: 11.62, net: 12.52, org: 11.64, co: 31.20, io: 53.50, xyz: 14.45, dev: 11.99, app: 13.99, info: 22.69, me: 16.37, ai: 171.20 },
+  'Namecheap': { com: 12.28, net: 12.98, org: 12.28, co: 38.48, io: 65.98, xyz: 17.58, dev: 15.98, app: 17.98, info: 26.98, me: 17.98 },
+  'NameSilo':  { com: 11.50, net: 11.35, org: 11.99, co: 32.99, io: 53.49, xyz: 14.75, dev: 13.99, app: 15.99, info: 22.49, me: 18.99, ai: 245.00 },
+  'Name.com':  { com: 21.99, net: 16.49, org: 19.99, co: 44.99, io: 79.99, xyz: 20.99, dev: 19.99, app: 22.99, info: 39.99, me: 26.99 },
+  'IONOS':     { com: 9.50, net: 18.00, org: 17.00, co: 48.00, io: 82.00, xyz: 12.75, dev: 21.25, app: 21.25, info: 34.00, me: 21.25 },
+  'DreamHost': { com: 10.99, net: 13.95, org: 15.99, co: 34.99, io: 59.99, xyz: 14.99, dev: 15.99, app: 15.99, info: 21.99, me: 32.95 },
+  'Hostinger': { com: 9.99, org: 12.99, io: 54.99 },
+  'Regery':    { com: 11.89, net: 12.99, org: 12.69, co: 32.99, io: 52.99, xyz: 15.69, dev: 13.69, app: 15.69, info: 22.99, me: 19.99, ai: 169.98 },
+  'Gandi':     { com: 11.71, net: 15.74, co: 71.98, dev: 16.39, app: 19.73, me: 24.36 },
+  'Netim':     { com: 13.50, net: 13.50, org: 14.00, co: 32.50, io: 52.50, info: 24.00 },
+};
+// Page to start a transfer, where its address is known.
+export const MOVE_URLS = {
+  'Hostinger': 'https://www.hostinger.com/transfer-domain',
+  'IONOS': 'https://www.ionos.com/domains/domain-transfer',
+  'DreamHost': 'https://www.dreamhost.com/domains/transfer-domains-to-dreamhost',
+  'NameSilo': 'https://www.namesilo.com/domain/transfer-domains?rid=0b85b76cg',
 };
