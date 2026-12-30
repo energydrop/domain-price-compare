@@ -14,7 +14,8 @@
       "reviews": "42K",
       "affiliate": "",
       "live": false,
-      "checked": "2026-12-29"
+      "checked": "2026-12-29",
+      "offer": true
     },
     {
       "name": "Spaceship",
@@ -28,7 +29,8 @@
       "reviews": "4.2K",
       "affiliate": "",
       "live": false,
-      "checked": "2026-12-29"
+      "checked": "2026-12-29",
+      "offer": true
     },
     {
       "name": "Namecheap",
@@ -42,14 +44,15 @@
       "reviews": "21K",
       "affiliate": "",
       "live": false,
-      "checked": "2026-12-29"
+      "checked": "2026-12-29",
+      "offer": true
     },
     {
       "name": "Hostinger",
-      "first": 8.69,
-      "renew": 20.19,
-      "code": "TLDLIST15",
-      "note": "",
+      "first": 9.99,
+      "renew": 19.99,
+      "code": "",
+      "note": "sale price",
       "url": "https://www.hostinger.com/",
       "deep": false,
       "trustpilot": 4.6,

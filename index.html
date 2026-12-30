@@ -20,34 +20,62 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header><img src="/icon.svg" alt=""><a href="/">DotPriceCheck</a><nav><a href="/#compare">Compare</a><a href="/guides/">Guides</a></nav></header>
+<div class="head-rule"><header class="site-head"><a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">DotPriceCheck</a><nav><a href="/#compare">Compare</a><a href="/guides/">Guides</a><a href="/about.html">About</a></nav></header></div>
 <main>
-  <h1>See what every registrar charges for the same domain.</h1>
-  <p class="lead">Type the .com name you want. Compare the first-year price, the renewal price and the 3-year total, side by side.</p>
+  <h1>The same domain costs a different amount everywhere.</h1>
+  <p class="lead">Compare what ten well-rated registrars charge for a .com: the first year, every year after, and the total for as long as you plan to keep it.</p>
 
-  <div class="tool" id="compare">
-    <div class="bar">
-      <input id="domain" type="text" value="yourshop.com" spellcheck="false" autocomplete="off" aria-label="Domain name">
-      <select id="sort" aria-label="Sort by">
-        <option value="first">Cheapest first year</option>
-        <option value="renew">Cheapest renewal</option>
-        <option value="three">Cheapest over 3 years</option>
-      </select>
+  <section class="sheet" id="compare" aria-label="Price comparison">
+    <div class="ask">
+      <label for="domain">Domain name you want</label>
+      <input id="domain" type="text" value="yourshop.com" spellcheck="false" autocomplete="off" autocapitalize="off">
     </div>
-    <p id="note"></p>
+    <div class="controls">
+      <fieldset class="pick">
+        <legend>How long will you keep it?</legend>
+        <div class="seg">
+          <label><input type="radio" name="years" value="1"><span>1 year</span></label>
+          <label><input type="radio" name="years" value="2"><span>2 years</span></label>
+          <label><input type="radio" name="years" value="3" checked><span>3 years</span></label>
+          <label><input type="radio" name="years" value="5"><span>5 years</span></label>
+          <label><input type="radio" name="years" value="10"><span>10 years</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="pick">
+        <legend>Sort by lowest</legend>
+        <div class="seg">
+          <label><input type="radio" name="sort" value="first"><span>First year</span></label>
+          <label><input type="radio" name="sort" value="renew"><span>Renewal</span></label>
+          <label><input type="radio" name="sort" value="total" checked><span>Total</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <fieldset class="filters">
+      <legend>Only show</legend>
+      <label><input type="checkbox" id="f-plain"> No promo code or new-customer offer needed</label>
+      <label><input type="checkbox" id="f-flat"> Same price every year</label>
+      <label><input type="checkbox" id="f-rated"> Rated 4.5 or higher on Trustpilot</label>
+    </fieldset>
+    <p class="count"><span id="count" role="status"></span> <button type="button" id="reset" hidden>Clear filters</button></p>
+    <p id="note" role="status"></p>
     <div class="wrap"><table>
-      <thead><tr><th>Registrar</th><th>First year</th><th>Renewal / yr</th><th>3-year total</th><th></th></tr></thead>
+      <thead><tr><th></th><th>Registrar</th><th class="r" id="th-first">First year</th><th class="r" id="th-renew">Each year after</th><th class="r" id="th-total">3-year total</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p class="fine" id="fine"></p>
-  </div>
+    <p class="verdict" id="verdict"></p>
+  </section>
 
-  <h2>Why renewal price matters</h2>
-  <p>Many registrars sell the first year cheaply and charge about double every year after. DotPriceCheck puts the renewal price and the 3-year total next to the first-year price, so the real cost is visible before you buy. <a href="/guides/domain-renewal-prices.html">Read the full guide.</a></p>
+  <ul class="facts">
+    <li><h3>Sorted by price, nothing else</h3><p>No registrar can pay to move up. Companies that pay us nothing sit in the same table as those that do.</p></li>
+    <li><h3>Only registrars people rate well</h3><p>Every company listed scored 4.0 or higher on Trustpilot when we checked.</p></li>
+    <li><h3>What you type stays with you</h3><p>The comparison runs in your browser. The name you enter is not sent to us, and the site has no trackers.</p></li>
+  </ul>
 
-  <h2>Browser extension</h2>
-  <p>The same comparison is coming as a free Chrome extension, so you can check a price without leaving the page you are on. <a href="https://www.youtube.com/watch?v=ti4Z6Z68Zks" rel="noopener">Watch the 26-second video.</a></p>
-  <span class="btn off">Coming soon to the Chrome Web Store</span>
+  <div class="ad-slot" data-slot="home-below-table" hidden></div>
+
+  <h2>Why the first-year price misleads</h2>
+  <p>Registrars compete on the price of year one, then charge about double at renewal. A domain is a yearly rental, so the renewal price is the one you pay again and again. That is why this table opens on the three-year total, and lets you set how long you plan to keep the name. <a href="/guides/domain-renewal-prices.html">How renewal pricing works</a></p>
 
   <h2>Guides</h2>
   <ul class="guides">
@@ -62,8 +90,13 @@
     <li><a href="/guides/how-many-years-to-register.html">How many years should you register a domain for?<span>One year or several: what changes in the price and the risk.</span></a></li>
   </ul>
 
+  <h2>Browser extension</h2>
+  <p>The same table is coming as a free Chrome extension, so you can check a price without leaving the page you are on. <span class="soon">It is in review at the Chrome Web Store.</span> <a href="https://www.youtube.com/watch?v=ti4Z6Z68Zks" rel="noopener">Watch the 26-second video</a></p>
+
   <h2>What this tool does not do</h2>
-  <p>It compares standard .com prices. It does not check whether a name is still available, and it does not cover premium or already-owned names. Always confirm the final price at the registrar's checkout.</p>
+  <p>It compares standard .com prices. It does not check whether a name is still available, and it does not cover premium or already-owned names. Confirm the final price at the registrar's checkout.</p>
+
+  <div class="ad-slot" data-slot="home-before-questions" hidden></div>
 
   <h2 id="faq">Questions</h2>
   <details class="faq"><summary>Is DotPriceCheck free?</summary><p>Yes. The website and the browser extension are free, with no account needed.</p></details>
@@ -76,13 +109,25 @@
   <h2 id="disclosure">Affiliate disclosure</h2>
   <div class="box">
     <p>Some registrar links on this site and in the extension are affiliate links. If you click one and buy, the registrar may pay us a commission, at no extra cost to you.</p>
-    <p style="margin:0">Registrars are always sorted by price, never by commission. Registrars with no affiliate program are listed too.</p>
+    <p>Registrars are always sorted by price, never by commission. Registrars with no affiliate program are listed too.</p>
   </div>
 </main>
-<footer>
-  <a href="/about.html">About</a><a href="/guides/">Guides</a><a href="/#disclosure">Affiliate disclosure</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/about.html#contact">Contact</a>
-  <p style="margin-top:10px">DotPriceCheck is independent and is not owned by or affiliated with any registrar. Registrar names belong to their owners.</p>
-</footer>
+<footer class="site-foot"><div class="in">
+  <div>
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="30" height="30">DotPriceCheck</a>
+    <p>See what every registrar charges for the same .com name, including the price after the first year.</p>
+    <p><a href="mailto:dotpricecheck.support@gmail.com">dotpricecheck.support@gmail.com</a></p>
+  </div>
+  <div>
+    <h3>Site</h3>
+    <ul><li><a href="/#compare">Compare prices</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about.html">About and how we rank</a></li><li><a href="/about.html#contact">Report a wrong price</a></li></ul>
+  </div>
+  <div>
+    <h3>Policies</h3>
+    <ul><li><a href="/#disclosure">Affiliate disclosure</a></li><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li></ul>
+  </div>
+  <div class="legal"><p>DotPriceCheck is independent and is not owned by or affiliated with any registrar. Registrar names belong to their owners. Some links are affiliate links; the table is always sorted by price.</p></div>
+</div></footer>
 <script src="/tool.js"></script>
 </body>
 </html>

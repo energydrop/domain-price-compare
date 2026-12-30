@@ -4,6 +4,7 @@ export const CHECKED = '2026-12-29';
 export const REGISTRARS = [
   {
     "name": "IONOS",
+    "offer": true,
     "first": 1.0,
     "renew": 20.0,
     "code": "",
@@ -16,6 +17,7 @@ export const REGISTRARS = [
   },
   {
     "name": "Spaceship",
+    "offer": true,
     "first": 3.8,
     "renew": 10.88,
     "code": "COM67",
@@ -28,6 +30,7 @@ export const REGISTRARS = [
   },
   {
     "name": "Namecheap",
+    "offer": true,
     "first": 6.68,
     "renew": 20.18,
     "code": "NEWCOM648",
@@ -40,10 +43,10 @@ export const REGISTRARS = [
   },
   {
     "name": "Hostinger",
-    "first": 8.69,
-    "renew": 20.19,
-    "code": "TLDLIST15",
-    "note": "",
+    "first": 9.99,
+    "renew": 19.99,
+    "code": "",
+    "note": "sale price",
     "url": "https://www.hostinger.com/",
     "deep": false,
     "trustpilot": 4.6,
