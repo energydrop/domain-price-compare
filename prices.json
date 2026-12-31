@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T06:21:02.995Z",
+  "updated": "2026-12-31T14:03:07.805Z",
   "build": 17,
   "tld": "com",
   "ratingsChecked": "2026-12-29",
@@ -1535,5 +1535,79 @@
     "xyz": "https://rdap.centralnic.com/xyz/",
     "ai": "https://rdap.identitydigital.services/rdap/",
     "info": "https://rdap.identitydigital.services/rdap/"
+  },
+  "app": {
+    "features": {
+      "move": true,
+      "every": true
+    },
+    "known": [
+      [
+        "godaddy",
+        "GoDaddy"
+      ],
+      [
+        "namecheap",
+        "Namecheap"
+      ],
+      [
+        "spaceship",
+        "Spaceship"
+      ],
+      [
+        "dynadot",
+        "Dynadot"
+      ],
+      [
+        "porkbun",
+        "Porkbun"
+      ],
+      [
+        "name.com",
+        "Name.com"
+      ],
+      [
+        "namesilo",
+        "NameSilo"
+      ],
+      [
+        "hostinger",
+        "Hostinger"
+      ],
+      [
+        "dreamhost",
+        "DreamHost"
+      ],
+      [
+        "ionos",
+        "IONOS"
+      ],
+      [
+        "1&1",
+        "IONOS"
+      ],
+      [
+        "fastdomain",
+        "Bluehost"
+      ],
+      [
+        "bluehost",
+        "Bluehost"
+      ],
+      [
+        "gandi",
+        "Gandi"
+      ],
+      [
+        "netim",
+        "Netim"
+      ],
+      [
+        "regery",
+        "Regery"
+      ]
+    ],
+    "text": {},
+    "notice": null
   }
 }
