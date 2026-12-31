@@ -1,5 +1,5 @@
 // Version of the site this file belongs to. Raise it together with BUILD in scripts/data.mjs.
-const BUILD = 17;
+const BUILD = 18;
 // Price comparison table for the home page. Prices come from /prices.json,
 // which a scheduled job rebuilds several times a day.
 const $ = id => document.getElementById(id);
@@ -185,8 +185,12 @@ function draw() {
   if (!loadFailed) $('note').textContent = '';
   const block = blockOf(known ? p.tld : 'com');
   syncTerms(block);
+  // Moving a name you own already lists the transfer price first, so its own column and sort go.
+  const byMove = document.querySelector('input[name="sort"][value="move"]');
+  byMove.parentElement.hidden = $('th-move').hidden = owning();
+  if (owning() && byMove.checked) document.querySelector('input[name="sort"][value="first"]').checked = true;
   const n = years(), key = picked('sort') || 'total';
-  const val = x => key === 'first' ? firstOf(x) : key === 'renew' ? x.renew : total(x, n);
+  const val = x => key === 'first' ? firstOf(x) : key === 'renew' ? x.renew : key === 'move' ? x.transfer || 1e9 : total(x, n);
   // Prices are shown only when there is something to buy: no name typed yet, a name that
   // is free, or a name we could not check. A taken or invalid name hides the table.
   const mine = avail.name === d;
@@ -212,7 +216,7 @@ function draw() {
   $('th-first').textContent = own ? (block > 1 ? 'Move, +' + block + ' years' : 'Move, +1 year') : block > 1 ? 'First ' + block + ' years' : 'First year';
   document.querySelector('input[name="sort"][value="first"]').nextElementSibling.textContent = own ? 'Moving price' : block > 1 ? 'First ' + block + ' years' : 'First year';
   $('th-renew').textContent = block > 1 ? 'Each ' + block + ' years after' : 'Each year after';
-  ['first', 'renew', 'total'].forEach(k => $('th-' + k).classList.toggle('on', k === key));
+  ['first', 'renew', 'move', 'total'].forEach(k => $('th-' + k).classList.toggle('on', k === key));
   const every = rowsFor(known ? p.tld : 'com');
   const all = own ? every.filter(x => x.transfer || isHere(x)) : every;
   const rows = all.filter(matches).sort((a, b) => val(a) - val(b));
@@ -226,7 +230,7 @@ function draw() {
     const live = all.filter(r => r.live).length;
     const fees = all.some(r => r.fee) ? ' ICANN\'s $0.20 yearly fee is included for every registrar, even those that only add it at checkout.' : '';
     $('fine').textContent = own ? 'Moving a name adds ' + (block > 1 ? block + ' years' : 'one year') + ' to the time you have already paid for, so you do not lose any. Totals use the moving price, then renewals. A name cannot be moved within 60 days of being registered or last moved. ' + ext + ' prices in US dollars, last checked ' + when(data.updated) + '.' + fees : 'Standard ' + ext + ' prices in US dollars, last checked ' + when(data.updated) + '. ' + live + ' of ' + all.length +
-      ' update automatically and the rest are read by hand from each registrar\'s own site. ' + (block > 1 ? 'The registry sells ' + ext + ' names ' + block + ' years at a time, so every price here is for ' + block + ' years. Totals use the first price for the first ' + block + ' years' : 'Totals use the first-year price for year one') + ' and the renewal price after that, or the registrar\'s own multi-year price when that is lower. Promo prices are left out unless you switch them on. Confirm the price at checkout.' + fees +
+      ' update automatically and the rest are read by hand from each registrar\'s own site. ' + (block > 1 ? 'The registry sells ' + ext + ' names ' + block + ' years at a time, so every price here is for ' + block + ' years. Totals use the first price for the first ' + block + ' years' : 'Totals use the first-year price for year one') + ' and the renewal price after that, or the registrar\'s own multi-year price when that is lower. Transfer in is what it costs to move a name you already own to that registrar, and it adds ' + (block > 1 ? block + ' years' : 'a year') + '. Promo prices are left out unless you switch them on. Confirm the price at checkout.' + fees +
       (data.ratingsChecked ? ' Trustpilot scores were read on ' + when(data.ratingsChecked + 'T12:00:00Z') + '.' : '');
   }
   $('reset').hidden = !filtered;
@@ -235,14 +239,14 @@ function draw() {
   tb.textContent = '';
   if (!rows.length && all.length) {
     const tr = el('tr', 'empty'); const td = el('td', '', 'No registrar matches all of these filters. Clear one to see prices again.');
-    td.colSpan = 6; tr.appendChild(td); tb.appendChild(tr);
+    td.colSpan = 7; tr.appendChild(td); tb.appendChild(tr);
   }
   rows.forEach((x, i) => {
     const tr = el('tr', i === 0 ? 'best' : '');
     tr.appendChild(el('td', 'rank', String(i + 1)));
     const who = el('td', 'who');
     who.appendChild(el('b', '', x.name));
-    if (i === 0 && rows.length > 1) who.appendChild(el('span', 'tag', key === 'first' ? (block > 1 ? 'Lowest first ' + block + ' years' : 'Lowest first year') : key === 'renew' ? 'Lowest renewal' : 'Lowest total'));
+    if (i === 0 && rows.length > 1) who.appendChild(el('span', 'tag', key === 'first' ? (block > 1 ? 'Lowest first ' + block + ' years' : 'Lowest first year') : key === 'renew' ? 'Lowest renewal' : key === 'move' ? 'Lowest transfer' : 'Lowest total'));
     if (isHere(x)) who.appendChild(el('span', 'tag here', 'Where it is now'));
     if (x.trustpilot) {
       const sub = el('span', 'sub');
@@ -276,9 +280,13 @@ function draw() {
     const later = price(tr, x.renew, key === 'renew');
     const jump = x.renew / firstOf(x) - 1;
     if (!own && jump >= 0.25) later.appendChild(el('span', 'sub up', 'up ' + Math.round(jump * 100) + '%'));
+    if (!own) {
+      if (x.transfer) price(tr, x.transfer, key === 'move');
+      else tr.appendChild(el('td', 'num' + (key === 'move' ? ' on' : ''))).appendChild(el('span', 'sub', 'Not listed'));
+    }
     const c = cost(x, n);
     const tot = price(tr, c.amount, key === 'total');
-    if (c.prepaid) tot.appendChild(el('span', 'sub', n + ' years paid up front'));
+    if (c.prepaid) tot.appendChild(el('span', 'sub', 'paid up front'));
     const a = el('a');
     a.target = '_blank'; a.rel = 'noopener sponsored';
     if (own) { const u = here ? x.url.replace(/\?.*$/, '') : x.move || (x.deep ? new URL(x.url).origin : x.url); a.className = 'go' + (here ? ' home' : ''); a.href = u; a.textContent = here ? 'Visit site' : 'Move here'; a.setAttribute('aria-label', a.textContent + ': ' + x.name); }

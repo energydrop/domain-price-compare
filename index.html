@@ -20,7 +20,7 @@
 <link rel="icon" href="/icon.svg">
 <link rel="preload" href="/fonts/dmsans-2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/sourcesans3-2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=23">
+<link rel="stylesheet" href="/style.css?v=24">
 </head>
 <body>
 <div class="head-rule"><header class="site-head"><a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30">DotPriceCheck</a><nav><a href="/#compare">Compare</a><a href="/guides/">Guides</a><a href="/about">About</a></nav></header></div>
@@ -63,6 +63,7 @@
         <div class="seg">
           <label><input type="radio" name="sort" value="first"><span>First year</span></label>
           <label><input type="radio" name="sort" value="renew"><span>Renewal</span></label>
+          <label><input type="radio" name="sort" value="move"><span>Transfer</span></label>
           <label><input type="radio" name="sort" value="total" checked><span>Total</span></label>
         </div>
       </fieldset>
@@ -79,7 +80,7 @@
     <p id="note" role="status"></p>
     <p class="fine" id="aff" hidden>Some buttons are affiliate links: we may earn a commission if you buy, at no extra cost to you. The order is always by price.</p>
     <div class="wrap"><table>
-      <thead><tr><th></th><th>Registrar</th><th class="r" id="th-first">First year</th><th class="r" id="th-renew">Each year after</th><th class="r" id="th-total">3-year total</th><th></th></tr></thead>
+      <thead><tr><th></th><th>Registrar</th><th class="r" id="th-first">First year</th><th class="r" id="th-renew">Each year after</th><th class="r" id="th-move">Transfer in</th><th class="r" id="th-total">3-year total</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <p class="fine" id="fine"></p>
@@ -155,6 +156,6 @@
   </div>
   <div class="legal"><p>DotPriceCheck is independent and is not owned by or affiliated with any registrar. Registrar names belong to their owners. Some links are affiliate links; the table is always sorted by price.</p></div>
 </div></footer>
-<script src="/tool.js?v=17"></script>
+<script src="/tool.js?v=18"></script>
 </body>
 </html>

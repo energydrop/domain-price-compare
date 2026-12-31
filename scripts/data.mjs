@@ -6,7 +6,7 @@
 //   promo   - optional lower first-year price that needs a code or is for new customers
 //   prepaid - optional total when paying for that many years up front
 // Site version. Raise it, with BUILD in tool.js, whenever the pages change.
-export const BUILD = 17;
+export const BUILD = 18;
 export const CHECKED = '2026-12-30';
 export const RATINGS_CHECKED = '2026-12-29';
 export const REGISTRARS = [
