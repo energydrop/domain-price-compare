@@ -878,3 +878,19 @@ export const MOVE_URLS = {
   'DreamHost': 'https://www.dreamhost.com/domains/transfer-domains-to-dreamhost',
   'NameSilo': 'https://www.namesilo.com/domain/transfer-domains?rid=0b85b76cg',
 };
+
+// Settings the Chrome extension (0.6.1 and later) reads from prices.json, so these change
+// without a new store version. Data only: no code may ever go in here.
+//   features: { move: false } or { every: false } switches that part off if it breaks.
+//   known:    [part of the company name in lower case, the name we list it under].
+//   text:     replaces a sentence; keys are taken, other, foot, disclosure, site.
+//   notice:   { text, link, path, below } shows a message; path is a page on our site and
+//             below limits it to versions older than that one. null shows nothing.
+export const APP = {
+  features: { move: true, every: true },
+  known: [['godaddy', 'GoDaddy'], ['namecheap', 'Namecheap'], ['spaceship', 'Spaceship'], ['dynadot', 'Dynadot'], ['porkbun', 'Porkbun'],
+    ['name.com', 'Name.com'], ['namesilo', 'NameSilo'], ['hostinger', 'Hostinger'], ['dreamhost', 'DreamHost'], ['ionos', 'IONOS'], ['1&1', 'IONOS'],
+    ['fastdomain', 'Bluehost'], ['bluehost', 'Bluehost'], ['gandi', 'Gandi'], ['netim', 'Netim'], ['regery', 'Regery']],
+  text: {},
+  notice: null,
+};
