@@ -883,6 +883,7 @@ export const MOVE_URLS = {
 // without a new store version. Data only: no code may ever go in here.
 //   features: { move: false } or { every: false } switches that part off if it breaks.
 //   known:    [part of the company name in lower case, the name we list it under].
+//   guides:   [page on our site, link text], shown under the prices from 0.7.0.
 //   text:     replaces a sentence; keys are taken, other, foot, disclosure, site.
 //   notice:   { text, link, path, below } shows a message; path is a page on our site and
 //             below limits it to versions older than that one. null shows nothing.
@@ -891,6 +892,11 @@ export const APP = {
   known: [['godaddy', 'GoDaddy'], ['namecheap', 'Namecheap'], ['spaceship', 'Spaceship'], ['dynadot', 'Dynadot'], ['porkbun', 'Porkbun'],
     ['name.com', 'Name.com'], ['namesilo', 'NameSilo'], ['hostinger', 'Hostinger'], ['dreamhost', 'DreamHost'], ['ionos', 'IONOS'], ['1&1', 'IONOS'],
     ['fastdomain', 'Bluehost'], ['bluehost', 'Bluehost'], ['gandi', 'Gandi'], ['netim', 'Netim'], ['regery', 'Regery']],
+  guides: [
+    ['/guides/domain-renewal-prices', 'Why renewals cost more'], ['/guides/hidden-domain-fees', 'Hidden fees'], ['/guides/how-to-transfer-a-domain', 'How to move a name'],
+    ['/guides/domain-promo-codes', 'Promo codes'], ['/guides/whois-privacy', 'WHOIS privacy'], ['/guides/what-happens-when-a-domain-expires', 'When a name expires'],
+    ['/guides/how-many-years-to-register', 'How many years to buy'], ['/guides/', 'All guides'],
+  ],
   text: {},
   notice: null,
 };
