@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T23:38:13.447Z",
+  "updated": "2026-12-31T06:21:02.995Z",
   "build": 17,
   "tld": "com",
   "ratingsChecked": "2026-12-29",
@@ -145,7 +145,7 @@
       "affiliate": "",
       "tp": "https://www.trustpilot.com/review/porkbun.com",
       "live": true,
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "transfer": 11.81
     },
     {
@@ -411,7 +411,7 @@
         "renew": 12.52,
         "transfer": 12.52,
         "live": true,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     ],
     "org": [
@@ -554,7 +554,7 @@
         "renew": 11.84,
         "transfer": 11.84,
         "live": true,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     ],
     "co": [
@@ -676,7 +676,7 @@
         "renew": 31.2,
         "transfer": 31.2,
         "live": true,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     ],
     "io": [
@@ -813,7 +813,7 @@
         "renew": 51.8,
         "transfer": 51.8,
         "live": true,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     ],
     "xyz": [
@@ -945,7 +945,7 @@
         "renew": 14.21,
         "transfer": 14.21,
         "live": true,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     ],
     "dev": [
@@ -1071,7 +1071,7 @@
         "renew": 12.87,
         "transfer": 12.87,
         "live": true,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     ],
     "app": [
@@ -1179,7 +1179,7 @@
         "renew": 14.93,
         "transfer": 14.93,
         "live": true,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     ],
     "info": [
@@ -1298,7 +1298,7 @@
         "renew": 22.14,
         "transfer": 22.14,
         "live": true,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     ],
     "me": [
@@ -1426,7 +1426,7 @@
         "renew": 17.27,
         "transfer": 17.27,
         "live": true,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     ]
   },
@@ -1520,7 +1520,7 @@
           "first": 165.4,
           "renew": 165.4,
           "live": true,
-          "checked": "2026-12-30"
+          "checked": "2026-12-31"
         }
       ]
     }
