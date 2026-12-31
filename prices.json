@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T14:03:07.805Z",
+  "updated": "2026-12-31T14:27:38.310Z",
   "build": 17,
   "tld": "com",
   "ratingsChecked": "2026-12-29",
@@ -1605,6 +1605,40 @@
       [
         "regery",
         "Regery"
+      ]
+    ],
+    "guides": [
+      [
+        "/guides/domain-renewal-prices",
+        "Why renewals cost more"
+      ],
+      [
+        "/guides/hidden-domain-fees",
+        "Hidden fees"
+      ],
+      [
+        "/guides/how-to-transfer-a-domain",
+        "How to move a name"
+      ],
+      [
+        "/guides/domain-promo-codes",
+        "Promo codes"
+      ],
+      [
+        "/guides/whois-privacy",
+        "WHOIS privacy"
+      ],
+      [
+        "/guides/what-happens-when-a-domain-expires",
+        "When a name expires"
+      ],
+      [
+        "/guides/how-many-years-to-register",
+        "How many years to buy"
+      ],
+      [
+        "/guides/",
+        "All guides"
       ]
     ],
     "text": {},
