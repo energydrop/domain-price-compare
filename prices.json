@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T17:48:34.339Z",
+  "updated": "2027-01-01T17:52:18.038Z",
   "build": 18,
   "tld": "com",
   "ratingsChecked": "2026-12-29",
@@ -756,13 +756,13 @@
       },
       {
         "name": "Namecheap",
-        "first": 29.98,
+        "first": 34.98,
         "renew": 75.98,
         "note": "sale price",
         "prepaid": {
-          "2": 95.96,
-          "3": 161.94,
-          "5": 293.9
+          "2": 100.96,
+          "3": 166.94,
+          "5": 298.9
         },
         "transfer": 65.98,
         "live": false,
@@ -967,7 +967,7 @@
       },
       {
         "name": "Spaceship",
-        "first": 8.48,
+        "first": 10.55,
         "renew": 12.62,
         "note": "sale price",
         "transfer": 12.62,
@@ -977,7 +977,7 @@
       },
       {
         "name": "Dynadot",
-        "first": 8,
+        "first": 10,
         "renew": 12.5,
         "note": "sale price",
         "transfer": 11.99,
@@ -1005,13 +1005,13 @@
       },
       {
         "name": "Namecheap",
-        "first": 11.18,
+        "first": 13.18,
         "renew": 21.18,
         "note": "sale price",
         "prepaid": {
-          "2": 27.36,
-          "3": 43.54,
-          "5": 75.9
+          "2": 29.36,
+          "3": 45.54,
+          "5": 77.9
         },
         "transfer": 16.18,
         "fee": 0.2,
@@ -1101,7 +1101,7 @@
       },
       {
         "name": "Spaceship",
-        "first": 8.48,
+        "first": 10.55,
         "renew": 14.69,
         "note": "sale price",
         "transfer": 14.69,
@@ -1111,7 +1111,7 @@
       },
       {
         "name": "Dynadot",
-        "first": 8,
+        "first": 10.5,
         "renew": 14.5,
         "note": "sale price",
         "transfer": 13.99,
@@ -1139,13 +1139,13 @@
       },
       {
         "name": "Namecheap",
-        "first": 11.18,
+        "first": 13.18,
         "renew": 23.18,
         "note": "sale price",
         "prepaid": {
-          "2": 29.36,
-          "3": 47.54,
-          "5": 83.9
+          "2": 31.36,
+          "3": 49.54,
+          "5": 85.9
         },
         "transfer": 18.18,
         "fee": 0.2,
@@ -1207,7 +1207,7 @@
       },
       {
         "name": "Spaceship",
-        "first": 3.31,
+        "first": 2.79,
         "renew": 21.94,
         "note": "sale price",
         "transfer": 21.94,
@@ -1217,7 +1217,7 @@
       },
       {
         "name": "Dynadot",
-        "first": 3.5,
+        "first": 3,
         "renew": 22.69,
         "note": "sale price",
         "transfer": 22.69,
@@ -1245,13 +1245,13 @@
       },
       {
         "name": "Namecheap",
-        "first": 4.18,
+        "first": 3.68,
         "renew": 36.18,
         "note": "sale price",
         "prepaid": {
-          "2": 33.36,
-          "3": 62.54,
-          "5": 120.9
+          "2": 32.86,
+          "3": 62.04,
+          "5": 120.4
         },
         "transfer": 27.18,
         "fee": 0.2,
@@ -1334,10 +1334,9 @@
       },
       {
         "name": "Dynadot",
-        "first": 8.93,
-        "renew": 16.37,
-        "note": "sale price",
-        "transfer": 16.37,
+        "first": 17.72,
+        "renew": 16.24,
+        "transfer": 16.24,
         "live": false,
         "checked": "2026-12-30"
       },
