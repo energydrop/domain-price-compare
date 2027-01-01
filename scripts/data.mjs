@@ -441,13 +441,13 @@ export const TLDS = {
   },
   {
    "name": "Namecheap",
-   "first": 29.98,
+   "first": 34.98,
    "renew": 75.98,
    "note": "sale price",
    "prepaid": {
-    "2": 95.96,
-    "3": 161.94,
-    "5": 293.9
+    "2": 100.96,
+    "3": 166.94,
+    "5": 298.9
    }
   },
   {
@@ -565,13 +565,13 @@ export const TLDS = {
   {"name": "Gandi", "first": 9.99, "renew": 39.98, "note": "sale price"},
   {
    "name": "Spaceship",
-   "first": 8.28,
+   "first": 10.35,
    "renew": 12.42,
    "note": "sale price"
   },
   {
    "name": "Dynadot",
-   "first": 8.0,
+   "first": 10,
    "renew": 12.5,
    "note": "sale price"
   },
@@ -589,13 +589,13 @@ export const TLDS = {
   },
   {
    "name": "Namecheap",
-   "first": 10.98,
+   "first": 12.98,
    "renew": 20.98,
    "note": "sale price",
    "prepaid": {
-    "2": 26.96,
-    "3": 42.94,
-    "5": 74.9
+    "2": 28.96,
+    "3": 44.94,
+    "5": 76.9
    }
   },
   {
@@ -638,13 +638,13 @@ export const TLDS = {
   {"name": "DreamHost", "first": 13.99, "renew": 15.99, "note": "sale price"},
   {
    "name": "Spaceship",
-   "first": 8.28,
+   "first": 10.35,
    "renew": 14.49,
    "note": "sale price"
   },
   {
    "name": "Dynadot",
-   "first": 8.0,
+   "first": 10.5,
    "renew": 14.5,
    "note": "sale price"
   },
@@ -662,13 +662,13 @@ export const TLDS = {
   },
   {
    "name": "Namecheap",
-   "first": 10.98,
+   "first": 12.98,
    "renew": 22.98,
    "note": "sale price",
    "prepaid": {
-    "2": 28.96,
-    "3": 46.94,
-    "5": 82.9
+    "2": 30.96,
+    "3": 48.94,
+    "5": 84.9
    }
   },
   {
@@ -690,13 +690,13 @@ export const TLDS = {
   {"name": "Bluehost", "first": 21.99, "renew": 27.48, "note": "privacy costs extra"},
   {
    "name": "Spaceship",
-   "first": 3.11,
+   "first": 2.59,
    "renew": 21.74,
    "note": "sale price"
   },
   {
    "name": "Dynadot",
-   "first": 3.5,
+   "first": 3,
    "renew": 22.69,
    "note": "sale price"
   },
@@ -714,13 +714,13 @@ export const TLDS = {
   },
   {
    "name": "Namecheap",
-   "first": 3.98,
+   "first": 3.48,
    "renew": 35.98,
    "note": "sale price",
    "prepaid": {
-    "2": 32.96,
-    "3": 61.94,
-    "5": 119.9
+    "2": 32.46,
+    "3": 61.44,
+    "5": 119.4
    }
   },
   {
@@ -757,9 +757,8 @@ export const TLDS = {
   },
   {
    "name": "Dynadot",
-   "first": 8.93,
-   "renew": 16.37,
-   "note": "sale price"
+   "first": 17.72,
+   "renew": 16.24
   },
   {
    "name": "Name.com",
@@ -860,7 +859,7 @@ export const FEE_ADDED = ['Spaceship', 'Namecheap', 'Name.com', 'GoDaddy', 'Host
 // one year (two for .ai). Left out where a registrar states no price. Porkbun comes from its API.
 export const TRANSFERS = {
   'Spaceship': { com: 10.18, net: 11.20, org: 11.09, co: 31.05, io: 51.75, xyz: 13.77, dev: 12.42, app: 14.49, info: 21.74, me: 15.53, ai: 159.96 },
-  'Dynadot':   { com: 11.62, net: 12.52, org: 11.64, co: 31.20, io: 53.50, xyz: 14.45, dev: 11.99, app: 13.99, info: 22.69, me: 16.37, ai: 171.20 },
+  'Dynadot':   { com: 11.62, net: 12.52, org: 11.64, co: 31.20, io: 53.50, xyz: 14.45, dev: 11.99, app: 13.99, info: 22.69, me: 16.24, ai: 171.20 },
   'Namecheap': { com: 12.28, net: 12.98, org: 12.28, co: 38.48, io: 65.98, xyz: 17.58, dev: 15.98, app: 17.98, info: 26.98, me: 17.98 },
   'NameSilo':  { com: 11.50, net: 11.35, org: 11.99, co: 32.99, io: 53.49, xyz: 14.75, dev: 13.99, app: 15.99, info: 22.49, me: 18.99, ai: 245.00 },
   'Name.com':  { com: 21.99, net: 16.49, org: 19.99, co: 44.99, io: 79.99, xyz: 20.99, dev: 19.99, app: 22.99, info: 39.99, me: 26.99 },
