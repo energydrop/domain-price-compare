@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T17:24:30.501Z",
+  "updated": "2027-01-01T17:48:34.339Z",
   "build": 18,
   "tld": "com",
   "ratingsChecked": "2026-12-29",
@@ -211,11 +211,12 @@
       "deep": false,
       "trustpilot": 4.5,
       "reviews": "251",
-      "affiliate": "",
+      "affiliate": "https://regery.com/domains/search/{domain}?pr=bsjhqvc",
       "tp": "https://www.trustpilot.com/review/regery.com",
       "transfer": 11.89,
       "live": false,
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "move": "https://regery.com/domains/transfer?pr=bsjhqvc"
     },
     {
       "name": "Gandi",
@@ -695,9 +696,8 @@
       },
       {
         "name": "Regery",
-        "first": 28.99,
+        "first": 52.99,
         "renew": 52.99,
-        "note": "sale price",
         "transfer": 52.99,
         "live": false,
         "checked": "2026-12-30"
@@ -819,9 +819,8 @@
     "xyz": [
       {
         "name": "Regery",
-        "first": 2.99,
+        "first": 15.69,
         "renew": 15.69,
-        "note": "sale price",
         "transfer": 15.69,
         "live": false,
         "checked": "2026-12-30"
@@ -951,9 +950,8 @@
     "dev": [
       {
         "name": "Regery",
-        "first": 9.99,
+        "first": 13.69,
         "renew": 13.69,
-        "note": "sale price",
         "transfer": 13.69,
         "live": false,
         "checked": "2026-12-30"
@@ -1077,9 +1075,8 @@
     "app": [
       {
         "name": "Regery",
-        "first": 9.99,
+        "first": 15.69,
         "renew": 15.69,
-        "note": "sale price",
         "transfer": 15.69,
         "live": false,
         "checked": "2026-12-30"
@@ -1185,9 +1182,8 @@
     "info": [
       {
         "name": "Regery",
-        "first": 3.99,
+        "first": 22.99,
         "renew": 22.99,
-        "note": "sale price",
         "transfer": 22.99,
         "live": false,
         "checked": "2026-12-30"
@@ -1304,9 +1300,8 @@
     "me": [
       {
         "name": "Regery",
-        "first": 9.99,
+        "first": 19.99,
         "renew": 19.99,
-        "note": "sale price",
         "transfer": 19.99,
         "live": false,
         "checked": "2026-12-30"
