@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T23:36:36.922Z",
+  "updated": "2027-01-01T06:54:31.304Z",
   "build": 18,
   "tld": "com",
   "ratingsChecked": "2026-12-29",
@@ -145,7 +145,7 @@
       "affiliate": "",
       "tp": "https://www.trustpilot.com/review/porkbun.com",
       "live": true,
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "transfer": 11.81
     },
     {
@@ -411,7 +411,7 @@
         "renew": 12.52,
         "transfer": 12.52,
         "live": true,
-        "checked": "2026-12-31"
+        "checked": "2027-01-01"
       }
     ],
     "org": [
@@ -554,7 +554,7 @@
         "renew": 11.84,
         "transfer": 11.84,
         "live": true,
-        "checked": "2026-12-31"
+        "checked": "2027-01-01"
       }
     ],
     "co": [
@@ -676,7 +676,7 @@
         "renew": 31.2,
         "transfer": 31.2,
         "live": true,
-        "checked": "2026-12-31"
+        "checked": "2027-01-01"
       }
     ],
     "io": [
@@ -813,7 +813,7 @@
         "renew": 51.8,
         "transfer": 51.8,
         "live": true,
-        "checked": "2026-12-31"
+        "checked": "2027-01-01"
       }
     ],
     "xyz": [
@@ -945,7 +945,7 @@
         "renew": 14.21,
         "transfer": 14.21,
         "live": true,
-        "checked": "2026-12-31"
+        "checked": "2027-01-01"
       }
     ],
     "dev": [
@@ -1067,11 +1067,11 @@
       },
       {
         "name": "Porkbun",
-        "first": 8.75,
+        "first": 10.81,
         "renew": 12.87,
         "transfer": 12.87,
         "live": true,
-        "checked": "2026-12-31"
+        "checked": "2027-01-01"
       }
     ],
     "app": [
@@ -1175,11 +1175,11 @@
       },
       {
         "name": "Porkbun",
-        "first": 8.75,
+        "first": 10.81,
         "renew": 14.93,
         "transfer": 14.93,
         "live": true,
-        "checked": "2026-12-31"
+        "checked": "2027-01-01"
       }
     ],
     "info": [
@@ -1294,11 +1294,11 @@
       },
       {
         "name": "Porkbun",
-        "first": 3.6,
+        "first": 3.09,
         "renew": 22.14,
         "transfer": 22.14,
         "live": true,
-        "checked": "2026-12-31"
+        "checked": "2027-01-01"
       }
     ],
     "me": [
@@ -1422,11 +1422,11 @@
       },
       {
         "name": "Porkbun",
-        "first": 17.27,
+        "first": 8.8,
         "renew": 17.27,
         "transfer": 17.27,
         "live": true,
-        "checked": "2026-12-31"
+        "checked": "2027-01-01"
       }
     ]
   },
@@ -1520,7 +1520,7 @@
           "first": 165.4,
           "renew": 165.4,
           "live": true,
-          "checked": "2026-12-31"
+          "checked": "2027-01-01"
         }
       ]
     }
