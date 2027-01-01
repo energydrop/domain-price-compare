@@ -171,7 +171,7 @@ export const REGISTRARS = [
   },
   {
     "name": "Regery", "first": 11.89, "renew": 11.99, "code": "", "note": "", "url": "https://regery.com/", "deep": false,
-    "trustpilot": 4.5, "reviews": "251", "affiliate": "", "tp": "https://www.trustpilot.com/review/regery.com"
+    "trustpilot": 4.5, "reviews": "251", "affiliate": "https://regery.com/domains/search/{domain}?pr=bsjhqvc", "tp": "https://www.trustpilot.com/review/regery.com"
   },
   {
     "name": "Gandi", "first": 11.71, "renew": 38.38, "code": "", "note": "", "url": "https://www.gandi.net/", "deep": false,
@@ -412,7 +412,7 @@ export const TLDS = {
  ],
  "io": [
   {"name": "IONOS", "first": 102, "renew": 102, "promo": {"price": 56, "code": "", "who": "new customers"}},
-  {"name": "Regery", "first": 28.99, "renew": 52.99, "note": "sale price"},
+  {"name": "Regery", "first": 52.99, "renew": 52.99},
   {"name": "Netim", "first": 71.5, "renew": 71.5},
   {"name": "Bluehost", "first": 50.99, "renew": 83.88, "note": "privacy costs extra"},
   {
@@ -483,7 +483,7 @@ export const TLDS = {
   }
  ],
  "xyz": [
-  {"name": "Regery", "first": 2.99, "renew": 15.69, "note": "sale price"},
+  {"name": "Regery", "first": 15.69, "renew": 15.69},
   {"name": "Bluehost", "first": 14.99, "renew": 23.88, "note": "privacy costs extra"},
   {
    "name": "Spaceship",
@@ -561,7 +561,7 @@ export const TLDS = {
   }
  ],
  "dev": [
-  {"name": "Regery", "first": 9.99, "renew": 13.69, "note": "sale price"},
+  {"name": "Regery", "first": 13.69, "renew": 13.69},
   {"name": "Gandi", "first": 9.99, "renew": 39.98, "note": "sale price"},
   {
    "name": "Spaceship",
@@ -633,7 +633,7 @@ export const TLDS = {
   }
  ],
  "app": [
-  {"name": "Regery", "first": 9.99, "renew": 15.69, "note": "sale price"},
+  {"name": "Regery", "first": 15.69, "renew": 15.69},
   {"name": "Gandi", "first": 9.99, "renew": 47.98, "note": "sale price"},
   {"name": "DreamHost", "first": 13.99, "renew": 15.99, "note": "sale price"},
   {
@@ -685,7 +685,7 @@ export const TLDS = {
   }
  ],
  "info": [
-  {"name": "Regery", "first": 3.99, "renew": 22.99, "note": "sale price"},
+  {"name": "Regery", "first": 22.99, "renew": 22.99},
   {"name": "Netim", "first": 38, "renew": 38},
   {"name": "Bluehost", "first": 21.99, "renew": 27.48, "note": "privacy costs extra"},
   {
@@ -746,7 +746,7 @@ export const TLDS = {
   }
  ],
  "me": [
-  {"name": "Regery", "first": 9.99, "renew": 19.99, "note": "sale price"},
+  {"name": "Regery", "first": 19.99, "renew": 19.99},
   {"name": "Gandi", "first": 7.99, "renew": 55.98, "note": "sale price"},
   {"name": "Bluehost", "first": 17.99, "renew": 21.48, "note": "privacy costs extra"},
   {
@@ -877,6 +877,7 @@ export const MOVE_URLS = {
   'IONOS': 'https://www.ionos.com/domains/domain-transfer',
   'DreamHost': 'https://www.dreamhost.com/domains/transfer-domains-to-dreamhost',
   'NameSilo': 'https://www.namesilo.com/domain/transfer-domains?rid=0b85b76cg',
+  'Regery': 'https://regery.com/domains/transfer?pr=bsjhqvc',
 };
 
 // Settings the Chrome extension (0.6.1 and later) reads from prices.json, so these change
