@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T06:12:53.286Z",
+  "updated": "2027-01-02T13:45:24.995Z",
   "build": 18,
   "tld": "com",
   "ratingsChecked": "2026-12-29",
@@ -144,8 +144,9 @@
       "reviews": "31K",
       "affiliate": "",
       "tp": "https://www.trustpilot.com/review/porkbun.com",
-      "live": false,
-      "checked": "2026-12-30"
+      "live": true,
+      "checked": "2027-01-02",
+      "transfer": 11.81
     },
     {
       "name": "Name.com",
@@ -404,6 +405,14 @@
         "fee": 0.2,
         "live": false,
         "checked": "2026-12-30"
+      },
+      {
+        "name": "Porkbun",
+        "first": 12.52,
+        "renew": 12.52,
+        "transfer": 12.52,
+        "live": true,
+        "checked": "2027-01-02"
       }
     ],
     "org": [
@@ -539,6 +548,14 @@
         "fee": 0.2,
         "live": false,
         "checked": "2026-12-30"
+      },
+      {
+        "name": "Porkbun",
+        "first": 7.98,
+        "renew": 11.84,
+        "transfer": 11.84,
+        "live": true,
+        "checked": "2027-01-02"
       }
     ],
     "co": [
@@ -653,6 +670,14 @@
         },
         "live": false,
         "checked": "2026-12-30"
+      },
+      {
+        "name": "Porkbun",
+        "first": 15.76,
+        "renew": 31.2,
+        "transfer": 31.2,
+        "live": true,
+        "checked": "2027-01-02"
       }
     ],
     "io": [
@@ -781,6 +806,14 @@
         },
         "live": false,
         "checked": "2026-12-30"
+      },
+      {
+        "name": "Porkbun",
+        "first": 28.12,
+        "renew": 51.8,
+        "transfer": 51.8,
+        "live": true,
+        "checked": "2027-01-02"
       }
     ],
     "xyz": [
@@ -904,6 +937,14 @@
         "fee": 0.2,
         "live": false,
         "checked": "2026-12-30"
+      },
+      {
+        "name": "Porkbun",
+        "first": 2.04,
+        "renew": 14.21,
+        "transfer": 14.21,
+        "live": true,
+        "checked": "2027-01-02"
       }
     ],
     "dev": [
@@ -1021,6 +1062,14 @@
         "fee": 0.2,
         "live": false,
         "checked": "2026-12-30"
+      },
+      {
+        "name": "Porkbun",
+        "first": 10.81,
+        "renew": 12.87,
+        "transfer": 12.87,
+        "live": true,
+        "checked": "2027-01-02"
       }
     ],
     "app": [
@@ -1120,6 +1169,14 @@
         "fee": 0.2,
         "live": false,
         "checked": "2026-12-30"
+      },
+      {
+        "name": "Porkbun",
+        "first": 10.81,
+        "renew": 14.93,
+        "transfer": 14.93,
+        "live": true,
+        "checked": "2027-01-02"
       }
     ],
     "info": [
@@ -1230,6 +1287,14 @@
         "fee": 0.2,
         "live": false,
         "checked": "2026-12-30"
+      },
+      {
+        "name": "Porkbun",
+        "first": 3.09,
+        "renew": 22.14,
+        "transfer": 22.14,
+        "live": true,
+        "checked": "2027-01-02"
       }
     ],
     "me": [
@@ -1348,6 +1413,14 @@
         "transfer": 32.95,
         "live": false,
         "checked": "2026-12-30"
+      },
+      {
+        "name": "Porkbun",
+        "first": 8.8,
+        "renew": 17.27,
+        "transfer": 17.27,
+        "live": true,
+        "checked": "2027-01-02"
       }
     ]
   },
@@ -1435,6 +1508,13 @@
           "note": "sale price",
           "live": false,
           "checked": "2026-12-30"
+        },
+        {
+          "name": "Porkbun",
+          "first": 165.4,
+          "renew": 165.4,
+          "live": true,
+          "checked": "2027-01-02"
         }
       ]
     }
